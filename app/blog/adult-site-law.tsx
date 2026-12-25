@@ -3,6 +3,7 @@ import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import Image from "next/image";
+import Link from "next/link";
 
 export const meta: PostMeta = {
   slug: "adult-site-law",
@@ -140,6 +141,13 @@ export default function Content() {
         </h3>
         <p className="text-gray-700 leading-relaxed">
           「うちは動画ではなく画像中心だから大丈夫ではないか」と考える方もいますが、警察庁の解釈運用基準は、「映像」とは静止映像のほか、動画も含まれるとしています。つまり、動画販売だけでなく、有料画像ギャラリー、会員限定の画像投稿、写真集型の販売ページなども、内容と営業実態によっては同じ類型で検討されます。サイトの見た目がシンプルでも、提供している中身が法の定義に近ければ、風営法上の問題は生じます。
+        </p>
+        <p className="text-gray-700 leading-relaxed mt-6">
+          生成AIを利用した画像・動画を販売する場合も、完全AI生成と実写加工とで法的評価が異なる場合があります。詳しくは
+          <Link href="/blog/ai-generated-content-fuei" className="text-violet-700 hover:underline">
+            AI生成のアダルト画像・動画の販売に風営法の届出は必要？
+          </Link>
+          をご覧ください。
         </p>
       </section>
 

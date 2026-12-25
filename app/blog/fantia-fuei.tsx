@@ -3,6 +3,7 @@ import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import Image from "next/image";
+import Link from "next/link";
 
 export const meta: PostMeta = {
   slug: "fantia-fuei",
@@ -119,6 +120,13 @@ export default function Content() {
           </p>
           <p className="mt-3">
             この点は、ユーザーが一番誤解しやすいところです。実際には、同じプラットフォームを使っていても、投稿内容が一般的なグラビアや作品紹介にとどまるケースと、性的行為や裸体映像を有料で継続提供しているケースでは、法的な評価が変わり得ます。したがって、まず見るべきは「どのプラットフォームか」ではなく、「何を売っているのか」「どう売っているのか」です。
+          </p>
+          <p className="mt-3">
+            生成AIを利用した画像・動画の販売については、完全AI生成と実写加工とで法的評価が異なる場合があります。プラットフォームごとのAI利用方針の違いも含め、詳しくは
+            <Link href="/blog/ai-generated-content-fuei" className="text-violet-700 hover:underline">
+              AI生成のアダルト画像・動画の販売に風営法の届出は必要？
+            </Link>
+            をご覧ください。
           </p>
 
           <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-2">1-2. 外部プラットフォームを借りているだけでも対象外とは限らない</h3>

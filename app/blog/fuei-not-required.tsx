@@ -3,6 +3,7 @@ import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import Image from "next/image";
+import Link from "next/link";
 
 export const meta: PostMeta = {
   slug: "fuei-not-required",
@@ -143,6 +144,13 @@ export default function Content() {
           <div className="space-y-4">
             <p className="text-gray-700 leading-relaxed">
               一般的なグラビア、アート、コスプレ、創作映像などでも、直ちに映像送信型性風俗特殊営業になるわけではありません。重要なのは、専ら性的好奇心をそそるための映像かどうかです。一般向けの創作活動の範囲にとどまるなら、届出不要と整理しやすい場面はあります。ただし、表現の強さや販売方法によって評価が変わる余地があるため、境界が曖昧なケースでは自己判断に頼りすぎないことが重要です。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              生成AIを利用した画像・動画の販売については、完全AI生成と実写加工とで法的評価が異なる場合があります。詳しくは
+              <Link href="/blog/ai-generated-content-fuei" className="text-violet-700 hover:underline">
+                AI生成のアダルト画像・動画の販売に風営法の届出は必要？
+              </Link>
+              をご覧ください。
             </p>
           </div>
         </section>

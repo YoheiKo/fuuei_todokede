@@ -123,6 +123,10 @@ import KosaiClubTodokedeContent, {
   meta as kosaiClubTodokede,
 } from "./kosai-club-todokede";
 
+import AiGeneratedContentFueiContent, {
+  meta as aiGeneratedContentFuei,
+} from "./ai-generated-content-fuei";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -224,6 +228,10 @@ export const posts: Record<string, PostModule> = {
   "kosai-club-todokede": {
     meta: kosaiClubTodokede,
     Content: KosaiClubTodokedeContent,
+  },
+  "ai-generated-content-fuei": {
+    meta: aiGeneratedContentFuei,
+    Content: AiGeneratedContentFueiContent,
   },
 };
 
