@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
 export const meta: PostMeta = {
@@ -28,7 +29,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -38,22 +39,26 @@ export default function Content() {
           </span>
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           {meta.title}
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
 
-      <div className="mb-8 rounded-xl overflow-hidden">
+      <div className="mb-8 rounded-xl overflow-hidden md:w-4/5 mx-auto">
         <Image
           src="/office-requirement-eyecatch.jpg"
           alt="レンタルオフィスでも届出できる？風営法の事務所要件を行政書士が解説"
           width={1920}
           height={1080}
+          sizes="(max-width: 768px) 100vw, 692px"
           className="w-full h-auto"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -208,6 +213,8 @@ export default function Content() {
           レンタルオフィスの利用規約や契約書で、特定業種が禁止されている場合も要注意です。警視庁が必要書類として賃貸契約書の写しや使用承諾書を挙げている以上、契約内容と実際の営業用途が矛盾していれば、届出の説明が難しくなります。「借りている」という事実よりも「その用途で使えるか」が重要です。
         </p>
       </section>
+
+      <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
       {/* sec5 */}
       <section id="sec5" className="mb-12">

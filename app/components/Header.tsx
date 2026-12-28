@@ -1,12 +1,15 @@
 // app/components/Header.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  // スマホ（md未満）のみ：下スクロールで隠し、上スクロールで表示する
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
     const onResize = () => {
@@ -16,19 +19,56 @@ export default function Header() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  useEffect(() => {
+    const THRESHOLD = 8; // 小さな揺れでは切り替えない
+    const TOP_ZONE = 80; // ページ上部では常に表示
+    let ticking = false;
+    lastY.current = window.scrollY;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      if (window.innerWidth >= 768 || y <= TOP_ZONE) {
+        setHidden(false);
+      } else if (y - lastY.current > THRESHOLD) {
+        setHidden(true);
+      } else if (lastY.current - y > THRESHOLD) {
+        setHidden(false);
+      } else {
+        return;
+      }
+      lastY.current = y;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // メニューを開いている間は隠さない
+  const isHidden = hidden && !open;
+
   const headerCls =
-    "fixed top-0 left-0 w-full z-50 bg-white text-gray-900 shadow-sm border-b border-gray-200";
+    "fixed top-0 left-0 w-full z-50 bg-white text-gray-900 shadow-sm border-b border-gray-200 transition-transform duration-300 md:translate-y-0";
 
   const linkCls =
     "hover:text-violet-600 transition-colors text-gray-700 hover:text-gray-900";
 
   return (
-    <header className={headerCls}>
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <header className={`${headerCls} ${isHidden ? "-translate-y-full" : "translate-y-0"}`}>
+      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center space-x-2 cursor-pointer hover:opacity-90"
+          className="flex items-center space-x-2 cursor-pointer hover:opacity-90 shrink-0"
           onClick={() => setOpen(false)}
           aria-label="なないろ風営届出サポート"
         >
@@ -43,7 +83,7 @@ export default function Header() {
             />
           </div>
 
-          <div className="font-bold text-xl tracking-tight flex flex-col leading-none text-gray-900">
+          <div className="font-bold text-lg lg:text-xl tracking-tight flex flex-col leading-none text-gray-900 whitespace-nowrap">
             <span>なないろ風営届出サポート</span>
             <span className="text-[10px] ml-[2px] mt-[4px] opacity-70 font-normal tracking-wider text-gray-600">
               FUUEI TODOKEDE SUPPORT
@@ -52,7 +92,7 @@ export default function Header() {
         </Link>
 
         {/* PC Nav */}
-        <nav className="hidden md:flex space-x-8 text-sm font-bold uppercase tracking-widest">
+        <nav className="hidden md:flex flex-1 min-w-0 flex-wrap justify-end items-center gap-x-[clamp(12px,2.2vw,32px)] gap-y-1 text-[clamp(12px,1.1vw,14px)] tracking-[clamp(0px,0.1vw,1.4px)] font-bold uppercase [&>a]:whitespace-nowrap">
           {/* <Link href="/#about" className={linkCls}>
             サービス特徴
           </Link> */}

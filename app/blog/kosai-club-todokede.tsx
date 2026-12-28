@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -51,7 +52,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -62,22 +63,26 @@ export default function Content() {
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
         {/* H1 は原稿どおりのフルタイトル。meta.title は検索結果の表示幅に収めるため短縮版 */}
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           交際クラブの開業に届出は必要？東京都の条例とマッチングアプリ型の注意点を行政書士が解説
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
 
       {/* Eyecatch */}
-      <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10">
+      <div className="relative w-full md:w-4/5 mx-auto aspect-video rounded-2xl overflow-hidden mb-10">
         <Image
           src={meta.ogImage!}
           alt={meta.title}
           fill
+          sizes="(max-width: 768px) 100vw, 692px"
           className="object-cover"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -300,6 +305,8 @@ export default function Content() {
           会員間で金銭のやり取りがなく、ネット上の仕組みもない場合は、デートクラブ営業にもインターネット異性紹介事業にも当たりません。ただし、結婚を目的とした紹介で、期間が2か月を超え、支払総額が5万円を超える契約は、特定商取引法の「結婚相手紹介サービス」としての規制を受けます。また、会員同士で受け渡すお金を「交通費」などの名目にして、名目上「対価なし」としていても、実態で判断される点に注意が必要です。
         </p>
       </section>
+
+      <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
       {/* sec5 */}
       <section id="sec5" className="mb-12 scroll-mt-24">

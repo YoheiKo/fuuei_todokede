@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
 export const meta: PostMeta = {
@@ -28,7 +29,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -38,22 +39,26 @@ export default function Content() {
           </span>
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           {meta.title}
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
 
-      <div className="mb-8 rounded-xl overflow-hidden">
+      <div className="mb-8 rounded-xl overflow-hidden md:w-4/5 mx-auto">
         <Image
           src="/delivery-tenpo-business-examples-eyecatch.jpg"
           alt="無店舗型性風俗特殊営業の届出が必要になるサービス例【知らないと違法】"
           width={1920}
           height={1080}
+          sizes="(max-width: 768px) 100vw, 692px"
           className="w-full h-auto"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -212,6 +217,8 @@ export default function Content() {
           副業で小規模に行っている場合でも、条文上は本業・副業の区別はありません。営業実態が無店舗型性風俗特殊営業に当たれば、規模の小ささだけで当然に外れるわけではありません。副業ユーザーほど「まだ趣味の延長」と考えやすいですが、対価を得て継続的に営業しているなら、制度上は無関係ではありません。
         </p>
       </section>
+
+      <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
       {/* sec5 */}
       <section id="sec5" className="mb-12">

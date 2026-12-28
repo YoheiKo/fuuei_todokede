@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
 export const meta: PostMeta = {
@@ -28,7 +29,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -38,22 +39,26 @@ export default function Content() {
           </span>
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           {meta.title}
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
 
-      <div className="mb-8 rounded-xl overflow-hidden">
+      <div className="mb-8 rounded-xl overflow-hidden md:w-4/5 mx-auto">
         <Image
           src="/adult-streaming-law-eyecatch.jpg"
           alt="アダルト動画配信は風営法の届出が必要？知らないと違法になるケース"
           width={1920}
           height={1080}
+          sizes="(max-width: 768px) 100vw, 692px"
           className="w-full h-auto"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -167,6 +172,8 @@ export default function Content() {
           継続的な営業ではなく例外的な投稿が一度あるだけのケースでは、営業性の評価が変わることがあります。風営法の定義は「営業」であることを前提としているため、継続性や反復性を欠く場合には直ちに典型的な営業とは言いにくいことがあります。ただし「一回だけなら何でも大丈夫」という意味ではなく、投稿頻度・課金導線・顧客募集の態様などを総合して見られます。グレーなケースでは自己判断だけで進めない方が安全です。
         </p>
       </section>
+
+      <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
       {/* sec4 */}
       <section id="sec4" className="mb-12">

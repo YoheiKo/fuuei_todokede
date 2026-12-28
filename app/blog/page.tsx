@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type CardPost = {
   slug: string;
@@ -304,6 +305,15 @@ const ALL_POSTS: CardPost[] = [
     date: "2026-12-24",
     isLive: true,
   },
+  {
+    slug: "fanvue-ai-model-fuei",
+    title: "Fanvue（ファンビュー）でAIモデルを運営する場合、風営法の届出は必要？行政書士が解説",
+    description: "FanvueでAIモデルを運営する場合、風営法の届出は必要？AI生成画像・動画の販売、本人確認、複数アカウント、海外プラットフォーム利用時の届出実務を、公式規約と法令に基づき行政書士が解説します。",
+    cat: "届出手続き",
+    img: "/fanvue_ai.png",
+    date: "2026-12-28",
+    isLive: true,
+  },
 ];
 
 // ─── カテゴリ順 ────────────────────────────────────────────────────────────────
@@ -367,10 +377,12 @@ export default function BlogListPage() {
     <>
       <div className="h-48 overflow-hidden relative bg-gray-100">
         {post.img ? (
-          <img
+          <Image
             src={post.img}
             alt={post.title}
-            className={`w-full h-full object-cover transition-transform duration-500 ${
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className={`object-cover transition-transform duration-500 ${
               post.isLive ? "group-hover:scale-105" : "brightness-75 grayscale"
             }`}
             loading="lazy"

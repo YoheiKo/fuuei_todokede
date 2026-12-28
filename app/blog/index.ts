@@ -127,6 +127,10 @@ import AiGeneratedContentFueiContent, {
   meta as aiGeneratedContentFuei,
 } from "./ai-generated-content-fuei";
 
+import FanvueAiModelFueiContent, {
+  meta as fanvueAiModelFuei,
+} from "./fanvue-ai-model-fuei";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -232,6 +236,10 @@ export const posts: Record<string, PostModule> = {
   "ai-generated-content-fuei": {
     meta: aiGeneratedContentFuei,
     Content: AiGeneratedContentFueiContent,
+  },
+  "fanvue-ai-model-fuei": {
+    meta: fanvueAiModelFuei,
+    Content: FanvueAiModelFueiContent,
   },
 };
 

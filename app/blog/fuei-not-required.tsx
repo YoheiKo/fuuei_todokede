@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,7 +29,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -38,22 +39,26 @@ export default function Content() {
           </span>
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           {meta.title}
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
 
       {/* Eyecatch */}
-      <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-10">
+      <div className="relative w-full md:w-4/5 mx-auto aspect-video rounded-2xl overflow-hidden mb-10">
         <Image
           src={meta.ogImage!}
           alt={meta.title}
           fill
+          sizes="(max-width: 768px) 100vw, 692px"
           className="object-cover"
-          priority
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -150,7 +155,11 @@ export default function Content() {
               <Link href="/blog/ai-generated-content-fuei" className="text-violet-700 hover:underline">
                 AI生成のアダルト画像・動画の販売に風営法の届出は必要？
               </Link>
-              をご覧ください。
+              をご覧ください。FanvueでAIモデルを運営する場合の規約や届出実務については、
+              <Link href="/blog/fanvue-ai-model-fuei" className="text-violet-700 hover:underline">
+                FanvueのAIモデル運営と風営法の届出
+              </Link>
+              で解説しています。
             </p>
           </div>
         </section>
@@ -238,6 +247,8 @@ export default function Content() {
             className="w-[85%] mx-auto h-auto rounded-lg my-10"
           />
         </section>
+
+        <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
         {/* sec5 */}
         <section id="sec5" className="scroll-mt-24">

@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -44,7 +45,7 @@ export const meta: PostMeta = {
 
 export default function Content() {
   return (
-    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[18px]">
+    <article className="max-w-4xl mx-auto px-4 py-12 text-[15px] md:text-[16px]">
       <Breadcrumb items={[{ label: "実務コラム", href: "/blog" }, { label: meta.title }]} />
 
       <header className="mb-8">
@@ -54,11 +55,13 @@ export default function Content() {
           </span>
           <time className="text-xs md:text-sm text-gray-400">{meta.date}</time>
         </div>
-        <h1 className="text-2xl md:text-4xl font-bold text-gray-900 leading-tight">
+        <h1 className="text-[22px] md:text-[32px] font-bold text-gray-900 leading-snug">
           {meta.title}
         </h1>
         <p className="text-gray-600 mt-3 leading-relaxed">{meta.description}</p>
       </header>
+
+      <ConsultButtons />
 
       {/* この記事でわかること */}
       <div className="bg-violet-50 border-l-4 border-violet-600 rounded-xl p-4 md:p-6 mb-8">
@@ -136,6 +139,13 @@ export default function Content() {
           <p className="mt-3">
             つまり、「プラットフォームを借りているだけ」という形式よりも、そのページやアカウントを通じて、誰が、どのような営業をしているのかが重要です。自分のアカウントで有料会員を募り、性的コンテンツを継続提供しているなら、独自ドメインでなくても、営業実態として問題になる可能性があります。
           </p>
+          <p className="mt-3">
+            AI生成コンテンツを扱う海外サービスのFanvueについては、公式規約や風営法上の届出実務に固有の論点があります。詳しくは
+            <Link href="/blog/fanvue-ai-model-fuei" className="text-violet-700 hover:underline">
+              FanvueのAIモデル運営と風営法の届出
+            </Link>
+            をご参照ください。
+          </p>
         </section>
 
         {/* Section 2 */}
@@ -211,6 +221,8 @@ export default function Content() {
             動画販売というテーマから入ると、「動画でなければ関係ないのでは」と考える方もいますが、警察庁の解釈運用基準は、「映像」には静止映像も含まれるとしています。つまり、静止画中心であっても、その内容が性的な行為を表す場面や裸体姿態に当たり、営業として提供されていれば、動画でないことだけを理由に外れるとは言えません。
           </p>
         </section>
+
+        <ConsultButtons lead="ご自身の営業が届出の対象になるか、必要書類や手続きの進め方について、行政書士がご相談を承ります。" />
 
         {/* Section 5 */}
         <section id="sec5">
