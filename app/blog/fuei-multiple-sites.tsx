@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -175,6 +177,9 @@ export default function Content() {
           <div className="space-y-4">
             <p className="text-gray-700 leading-relaxed">
               独自サイトに加え、外部プラットフォーム上の会員ページや販売ページを併用するケースもあります。この場合も、「外部サービスだから数えなくてよい」とは言えません。警視庁の案内は独自ドメインに限定しておらず、どのホームページが営業単位かを問題にしているため、実質的な営業ページとして機能しているなら整理対象になります。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              外部プラットフォームでの販売ページが営業ページに当たるかどうかは、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で詳しく解説しています。
             </p>
           </div>
           <Image
@@ -378,6 +383,16 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "after-fuei-notification", title: "映像送信型性風俗特殊営業の届出後にやるべきこと【営業開始チェックリスト】" },
+          { slug: "fuei-overseas-server", title: "海外サーバーのアダルトサイトでも届出は必要？風営法の適用範囲を行政書士が解説" },
+          { slug: "fanvue-ai-model-fuei", title: "Fanvue（ファンビュー）でAIモデルを運営する場合、風営法の届出は必要？行政書士が解説" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "live-agency-start", title: "ライブ配信事務所の開業手続き｜風営法・届出・注意点まとめ" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

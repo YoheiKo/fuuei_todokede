@@ -166,7 +166,7 @@ export default async function BlogPostPage({
       ))}
       <div className="pt-4">
         <Content />
-        <LegalReferences />
+        {!meta.hideLegalReferences && <LegalReferences />}
         <ContactFormCTA />
       </div>
     </>

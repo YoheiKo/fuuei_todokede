@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -390,6 +391,16 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "fantia-fuei", title: "Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？風営法を行政書士が解説" },
+          { slug: "fuei-not-required", title: "映像送信型性風俗特殊営業の届出が不要なケースはある？" },
+          { slug: "video-fuuei-penalty", title: "映像送信型性風俗特殊営業の無届営業は違法？罰則と摘発事例を行政書士が解説" },
+          { slug: "live-agency-start", title: "ライブ配信事務所の開業手続き｜風営法・届出・注意点まとめ" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

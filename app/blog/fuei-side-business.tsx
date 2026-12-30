@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -141,6 +143,9 @@ export default function Content() {
           <div className="space-y-4">
             <p className="text-gray-700 leading-relaxed">
               副業で運営する事業者に多いのが、独自サイトではなく外部プラットフォームや会員制サービスを使って収益化する形です。しかし、警視庁は映像送信型性風俗特殊営業を「ホームページごとの届出」としており、営業の中心となるページや会員ページをどう整理するかが重要です。外部サービスを使っていること自体は、届出不要の決定的な事情にはなりません。実質的に性的映像を有料で見せる営業ページになっているなら、検討対象になります。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              副業でFantia・MyFans・OnlyFansを使う場合の考え方は、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で詳しく解説しています。
             </p>
           </div>
         </section>
@@ -316,6 +321,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fuei-home-office", title: "自宅でも映像送信型性風俗特殊営業の届出はできる？住所・事務所の扱いを解説" },
+          { slug: "adult-site-law", title: "個人でアダルトサイトを運営する場合の法律｜届出は必要？" },
+          { slug: "fuei-not-required", title: "映像送信型性風俗特殊営業の届出が不要なケースはある？" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

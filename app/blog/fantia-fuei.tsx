@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
@@ -145,6 +146,13 @@ export default function Content() {
               FanvueのAIモデル運営と風営法の届出
             </Link>
             をご参照ください。
+          </p>
+          <p className="mt-3">
+            myfansでAI生成コンテンツを販売する場合は、風営法上の届出要否と同サービスの利用規約における登録条件を分けて確認する必要があります。詳しくは
+            <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
+              myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
+            </Link>
+            をご覧ください。
           </p>
         </section>
 
@@ -323,6 +331,14 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fuei-side-business", title: "映像送信型性風俗特殊営業の届出は副業でも必要？個人クリエイター向け解説" },
+          { slug: "fuei-multiple-sites", title: "複数サイトを運営する場合の映像送信型性風俗特殊営業の届出ルール" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

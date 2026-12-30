@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -352,6 +353,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-documents", title: "映像送信型性風俗特殊営業の届出に必要な書類一覧｜行政書士が解説" },
+          { slug: "fuei-processing-time", title: "映像送信型性風俗特殊営業の届出は何日でできる？営業開始までの期間を解説" },
+          { slug: "fuei-police-jurisdiction", title: "映像送信型性風俗特殊営業の届出はどの警察署に出す？管轄の決まりを行政書士が解説" },
+          { slug: "fantia-fuei", title: "Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？風営法を行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

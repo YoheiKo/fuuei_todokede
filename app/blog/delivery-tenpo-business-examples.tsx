@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -336,6 +337,15 @@ export default function Content() {
           参照：風営法、風営法施行規則、警察庁「風営法の解釈運用基準」、警視庁「性風俗関連特殊営業（様式一覧）」「性風俗関連特殊営業、深夜における酒類提供飲食店営業の届出」
         </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "nonstore-fuuei-business", title: "無店舗型性風俗特殊営業とは？デリヘル・派遣型サービスの届出手続きを行政書士がわかりやすく解説" },
+          { slug: "nonstore-fuuei-notification", title: "無店舗型性風俗特殊営業の届出方法｜警察署への申請から営業開始までの流れ" },
+          { slug: "kosai-club-todokede", title: "交際クラブの開業に届出は必要？東京都の条例を行政書士が解説" },
+          { slug: "office-requirement", title: "レンタルオフィスでも届出できる？風営法の事務所要件を行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

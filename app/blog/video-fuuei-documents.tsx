@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -395,6 +396,16 @@ export default function Content() {
             特に重要なのは書類の枚数ではなく全体の整合性です。個人か法人か、どの事務所を使うのか、どのような方法で営業するのかを先に固め、そのうえで必要書類を集めることで、届出準備は大幅に進めやすくなります。まず一覧を眺めるのではなく、営業の土台を整理するところから始めることを推奨します。
           </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "office-requirement", title: "レンタルオフィスでも届出できる？風営法の事務所要件を行政書士が解説" },
+          { slug: "fuei-processing-time", title: "映像送信型性風俗特殊営業の届出は何日でできる？営業開始までの期間を解説" },
+          { slug: "fuei-police-consultation", title: "風営法の届出で警察署に聞かれること｜事前相談のポイントを行政書士が解説" },
+          { slug: "fuei-service", title: "風営法届出の代行は行政書士へ｜申請書作成から警察署提出までサポート" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

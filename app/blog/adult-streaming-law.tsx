@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -120,6 +122,9 @@ export default function Content() {
         </h3>
         <p className="text-gray-700 leading-relaxed">
           「動画配信」と聞くとStripchatやmyfansなどライブ配信や動画販売だけをイメージされやすいですが、警察庁の解釈運用基準は「映像」には静止画も含まれるとしています。つまり、会員制ページでの画像閲覧・有料画像投稿・課金制の写真コンテンツなども、内容と実態によっては同じ類型で検討されることになります。動画でなければ大丈夫という理解は危険で、結局は「性的な行為を表す場面」や「衣服を脱いだ人の姿態」を営業としてネット上で見せているかが判断の中心になります。
+        </p>
+        <p className="text-gray-700 leading-relaxed mt-4">
+          myfans・Fantia・OnlyFansなどのプラットフォームで動画や画像を販売する場合の届出要否は、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で整理しています。
         </p>
       </section>
 
@@ -277,6 +282,16 @@ export default function Content() {
             とくに注意すべきなのは、届出が必要な営業を無届のまま始めること、途中で配信内容や収益モデルが変わって届出対象になっているのに見直さないこと、個人から法人へ移行したのに名義や体制を整理しないことです。自分のケースで必要かどうか迷うなら、コンテンツ内容・有料性・継続性・営業の中心ページ・営業主体と事務所を基準に見直し、判断に迷う段階こそ早めに行政書士へ相談することを推奨します。
           </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-business", title: "映像送信型性風俗特殊営業とは？ライブ配信・アダルトサイト運営に必要な届出を行政書士が解説" },
+          { slug: "fuei-not-required", title: "映像送信型性風俗特殊営業の届出が不要なケースはある？" },
+          { slug: "ai-generated-content-fuei", title: "AI生成のアダルト画像・動画の販売に風営法の届出は必要？行政書士が解説" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "adult-business-start", title: "アダルト配信ビジネスを始める方法｜風営法の届出から運営まで行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -343,6 +344,16 @@ export default function Content() {
             自分たちの事務所で届出が必要か分からない、個人と法人のどちらで始めるべきか迷う、物件選びや営業ページの整理に不安があるという場合は、開業前の段階で行政書士へ相談するのが安全です。最初の法務整理を軽く見ないことが、長く安定して運営を続けるための土台になります。
           </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-business", title: "映像送信型性風俗特殊営業とは？ライブ配信・アダルトサイト運営に必要な届出を行政書士が解説" },
+          { slug: "fantia-fuei", title: "Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？風営法を行政書士が解説" },
+          { slug: "fuei-multiple-sites", title: "複数サイトを運営する場合の映像送信型性風俗特殊営業の届出ルール" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "adult-business-start", title: "アダルト配信ビジネスを始める方法｜風営法の届出から運営まで行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

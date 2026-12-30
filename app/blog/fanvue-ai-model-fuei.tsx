@@ -397,6 +397,13 @@ export default function Content() {
         <p className={P}>
           同じ事業者が複数のAIモデルを運営する場合、一つの届出ですべてのアカウントを取り扱えるとは限りません。アカウントの独立性、URL、営業内容等に基づき届出単位や追加手続きの要否を確認する必要があります。
         </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          登録条件はプラットフォームによって異なり、myfansでは利用規約に届出に関する表明保証が定められています。既に別のプラットフォームで届出を行っている場合の考え方も含め、
+          <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
+            myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
+          </Link>
+          で解説しています。
+        </p>
         <Refs
           items={[
             { href: URL_NPA, label: "警察庁・風営法等の解釈運用基準（第18の4）" },
@@ -552,6 +559,13 @@ export default function Content() {
           </p>
         </div>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fuei-overseas-server", title: "海外サーバーのアダルトサイトでも届出は必要？風営法の適用範囲を行政書士が解説" },
+          { slug: "fuei-multiple-sites", title: "複数サイトを運営する場合の映像送信型性風俗特殊営業の届出ルール" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

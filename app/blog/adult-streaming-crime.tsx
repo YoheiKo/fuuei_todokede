@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -161,6 +163,9 @@ export default function Content() {
           </p>
           <p className="mt-3">
             たとえば、外部プラットフォーム上の会員ページで、性的コンテンツを継続的に販売・閲覧させている場合、そのページが実質的な営業ページと見られる余地があります。サービス基盤を借りていることと、自分が営業していないことは別問題です。
+          </p>
+          <p className="mt-3">
+            Fantia・MyFans・OnlyFansそれぞれでの判断の考え方は、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で詳しく解説しています。
           </p>
 
           <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-2">2-3. 一般向けコンテンツもあるから大丈夫と考える</h3>
@@ -330,6 +335,16 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-penalty", title: "映像送信型性風俗特殊営業の無届営業は違法？罰則と摘発事例を行政書士が解説" },
+          { slug: "fuei-not-required", title: "映像送信型性風俗特殊営業の届出が不要なケースはある？" },
+          { slug: "fuei-overseas-server", title: "海外サーバーのアダルトサイトでも届出は必要？風営法の適用範囲を行政書士が解説" },
+          { slug: "after-fuei-notification", title: "映像送信型性風俗特殊営業の届出後にやるべきこと【営業開始チェックリスト】" },
+          { slug: "adult-business-start", title: "アダルト配信ビジネスを始める方法｜風営法の届出から運営まで行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

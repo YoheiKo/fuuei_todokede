@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
@@ -182,6 +183,16 @@ export default function Content() {
             <p className="text-gray-700 leading-relaxed">
               独自サイトではなく、Stripchat（ストリップチャット）、Fantia、Myfans、CandFansなどの外部プラットフォームや会員制サービスを使っている場合でも、直ちに届出不要にはなりません。警視庁は「ホームページごとの届出」としており、独自ドメインに限るとは書いていません。実質的に営業ページとして機能している会員ページや販売ページがあるなら、それを無視してよいとは言えません。
             </p>
+            <p className="text-gray-700 leading-relaxed">
+              プラットフォームごとの具体的な考え方は、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>をご覧ください。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              また、風営法上の届出が不要と考えられる場合でも、プラットフォームの利用規約に別の登録条件が定められていることがあります。myfansの例は
+              <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
+                myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
+              </Link>
+              をご覧ください。
+            </p>
           </div>
 
           <h3 className="font-bold text-gray-900 mb-2">3-3. 副業・個人クリエイターのケース</h3>
@@ -356,6 +367,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fuei-side-business", title: "映像送信型性風俗特殊営業の届出は副業でも必要？個人クリエイター向け解説" },
+          { slug: "adult-streaming-law", title: "アダルト動画配信は風営法の届出が必要？知らないと違法になるケース" },
+          { slug: "video-fuuei-penalty", title: "映像送信型性風俗特殊営業の無届営業は違法？罰則と摘発事例を行政書士が解説" },
+          { slug: "video-fuuei-business", title: "映像送信型性風俗特殊営業とは？ライブ配信・アダルトサイト運営に必要な届出を行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

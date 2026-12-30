@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -202,6 +204,9 @@ export default function Content() {
             <p className="text-gray-700 leading-relaxed">
               海外サーバーの論点と似ていますが、外部プラットフォームを使っていることも、届出不要の決め手にはなりません。警視庁は映像送信型性風俗特殊営業をホームページごとの届出と整理しており、独自サイトだけでなく、実質的な営業ページがどこかを問題にしています。たとえば、StripchatやOnlyFansのような海外のプラットフォームを利用して成人向け配信・コンテンツ販売を行う場合でも、配信者や運営者の拠点が日本国内にある場合には、そのページを用いた営業として届出の検討が必要です。プラットフォームが海外法人であっても、それを利用する営業主体が日本国内にある以上、届出義務を免れる根拠にはなりません。
             </p>
+            <p className="text-gray-700 leading-relaxed">
+              OnlyFansなど海外のサービスを含むプラットフォームでの動画販売については、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>も参考にしてください。
+            </p>
           </div>
         </section>
 
@@ -323,6 +328,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fanvue-ai-model-fuei", title: "Fanvue（ファンビュー）でAIモデルを運営する場合、風営法の届出は必要？行政書士が解説" },
+          { slug: "fuei-multiple-sites", title: "複数サイトを運営する場合の映像送信型性風俗特殊営業の届出ルール" },
+          { slug: "video-fuuei-penalty", title: "映像送信型性風俗特殊営業の無届営業は違法？罰則と摘発事例を行政書士が解説" },
+          { slug: "fuei-police-jurisdiction", title: "映像送信型性風俗特殊営業の届出はどの警察署に出す？管轄の決まりを行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

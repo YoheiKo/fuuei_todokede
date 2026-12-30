@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -317,6 +318,15 @@ export default function Content() {
             物件を先に借りてから悩むより、契約前に「使用承諾が出るか」「専用スペースを示せるか」「この営業の事務所として説明できるか」を確認することが重要です。少しでも判断に迷うなら、営業開始前の段階で行政書士へ相談し、事務所要件を固めてから進めることを推奨します。
           </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fuei-home-office", title: "自宅でも映像送信型性風俗特殊営業の届出はできる？住所・事務所の扱いを解説" },
+          { slug: "fuei-police-jurisdiction", title: "映像送信型性風俗特殊営業の届出はどの警察署に出す？管轄の決まりを行政書士が解説" },
+          { slug: "video-fuuei-documents", title: "映像送信型性風俗特殊営業の届出に必要な書類一覧｜行政書士が解説" },
+          { slug: "nonstore-fuuei-notification", title: "無店舗型性風俗特殊営業の届出方法｜警察署への申請から営業開始までの流れ" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

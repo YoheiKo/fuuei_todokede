@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -334,6 +335,16 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+          { slug: "video-fuuei-documents", title: "映像送信型性風俗特殊営業の届出に必要な書類一覧｜行政書士が解説" },
+          { slug: "after-fuei-notification", title: "映像送信型性風俗特殊営業の届出後にやるべきこと【営業開始チェックリスト】" },
+          { slug: "fuei-police-consultation", title: "風営法の届出で警察署に聞かれること｜事前相談のポイントを行政書士が解説" },
+          { slug: "fuei-service", title: "風営法届出の代行は行政書士へ｜申請書作成から警察署提出までサポート" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -390,6 +391,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "nonstore-fuuei-notification", title: "無店舗型性風俗特殊営業の届出方法｜警察署への申請から営業開始までの流れ" },
+          { slug: "delivery-tenpo-business-examples", title: "無店舗型性風俗特殊営業の届出が必要になるサービス例【知らないと違法】" },
+          { slug: "kosai-club-todokede", title: "交際クラブの開業に届出は必要？東京都の条例を行政書士が解説" },
+          { slug: "office-requirement", title: "レンタルオフィスでも届出できる？風営法の事務所要件を行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

@@ -2,6 +2,8 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import Link from "next/link";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 
@@ -318,6 +320,9 @@ export default function Content() {
             <p className="text-gray-700 leading-relaxed">
               事務所の問題に加え、営業ページの整理も必要になる案件では、さらに難易度が上がります。警視庁が「ホームページごとの届出」としている以上、どのページが営業単位かを整理しつつ、事務所も整える必要があるからです。自宅を使うかどうかだけでなく、全体設計の問題になります。
             </p>
+            <p className="text-gray-700 leading-relaxed">
+              外部プラットフォームの会員ページをどう扱うかは、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で解説しています。
+            </p>
           </div>
 
           <h3 className="font-bold text-gray-900 mb-2">8-3. 個人で始めるが将来法人化も視野にある</h3>
@@ -350,6 +355,15 @@ export default function Content() {
         </section>
 
       </div>
+
+      <RelatedArticles
+        articles={[
+          { slug: "office-requirement", title: "レンタルオフィスでも届出できる？風営法の事務所要件を行政書士が解説" },
+          { slug: "fuei-police-jurisdiction", title: "映像送信型性風俗特殊営業の届出はどの警察署に出す？管轄の決まりを行政書士が解説" },
+          { slug: "fuei-side-business", title: "映像送信型性風俗特殊営業の届出は副業でも必要？個人クリエイター向け解説" },
+          { slug: "video-fuuei-documents", title: "映像送信型性風俗特殊営業の届出に必要な書類一覧｜行政書士が解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

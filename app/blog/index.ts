@@ -15,6 +15,8 @@ export type PostMeta = {
   img?: string;
   date?: string;
   faqs?: readonly { question: string; answer: string }[];
+  /** true の場合、記事下部の共通ブロック「参考法令・資料」を表示しない（記事内に出典一覧がある場合） */
+  hideLegalReferences?: boolean;
 };
 
 export type PostModule = {
@@ -131,6 +133,10 @@ import FanvueAiModelFueiContent, {
   meta as fanvueAiModelFuei,
 } from "./fanvue-ai-model-fuei";
 
+import MyfansAiContentFueiContent, {
+  meta as myfansAiContentFuei,
+} from "./myfans-ai-content-fuei";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -240,6 +246,10 @@ export const posts: Record<string, PostModule> = {
   "fanvue-ai-model-fuei": {
     meta: fanvueAiModelFuei,
     Content: FanvueAiModelFueiContent,
+  },
+  "myfans-ai-content-fuei": {
+    meta: myfansAiContentFuei,
+    Content: MyfansAiContentFueiContent,
   },
 };
 

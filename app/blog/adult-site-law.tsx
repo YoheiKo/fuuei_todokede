@@ -2,6 +2,7 @@
 import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
+import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
 import Link from "next/link";
@@ -153,6 +154,13 @@ export default function Content() {
             AI生成のアダルト画像・動画の販売に風営法の届出は必要？
           </Link>
           をご覧ください。
+        </p>
+        <p className="text-gray-700 leading-relaxed mt-4">
+          自分のサイトではなくプラットフォームを利用する場合は、個別の利用規約の確認も必要です。myfansの登録条件と届出の関係は
+          <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
+            myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
+          </Link>
+          で解説しています。
         </p>
       </section>
 
@@ -319,6 +327,15 @@ export default function Content() {
             自分のサイトで、何を、どのように、どのページで、有料で継続提供しているのかを整理したうえで、届出の要否を見極めることが重要です。少しでも迷うなら、営業開始前や運営拡大前の段階で行政書士へ相談し、後から無届営業のリスクを抱えないようにしておくことを推奨します。
           </p>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "fantia-fuei", title: "Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？風営法を行政書士が解説" },
+          { slug: "fuei-side-business", title: "映像送信型性風俗特殊営業の届出は副業でも必要？個人クリエイター向け解説" },
+          { slug: "fuei-home-office", title: "自宅でも映像送信型性風俗特殊営業の届出はできる？住所・事務所の扱いを解説" },
+          { slug: "video-fuuei-notification", title: "映像送信型性風俗特殊営業の届出手順｜行政書士が完全解説" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>

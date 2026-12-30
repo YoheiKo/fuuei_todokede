@@ -401,6 +401,13 @@ export default function Content() {
         <p className="text-gray-700 leading-relaxed mb-4">
           国内のmyfansも完全AI生成の画像や動画を一律に禁止していませんが、第三者の権利侵害、なりすまし、未成年を想起させる内容等について制限を設けています。
         </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          myfansではAIコンテンツガイドラインに加え、利用規約に届出に関する表明保証が定められています。詳しくは
+          <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
+            myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
+          </Link>
+          をご覧ください。
+        </p>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3">4-2. プラットフォームごとのAI利用制限</h3>
         <p className="text-gray-700 leading-relaxed mb-4">
@@ -786,6 +793,12 @@ export default function Content() {
           </p>
         </div>
       </section>
+
+      <RelatedArticles
+        articles={[
+          { slug: "adult-streaming-law", title: "アダルト動画配信は風営法の届出が必要？知らないと違法になるケース" },
+        ]}
+      />
 
       <AuthorBlock />
     </article>
