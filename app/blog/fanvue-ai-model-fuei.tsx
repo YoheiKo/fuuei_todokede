@@ -5,6 +5,7 @@ import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
+import { Answer, CardGrid, Figure, FigureTable, FlowRow, KeyPoint, StatusLabel, Steps } from "../components/ArticleFigures";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -87,7 +88,7 @@ const URL_FV_LINKED = "https://help.fanvue.com/en/articles/15029991-linked-accou
 
 function Ext({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-violet-700 hover:underline break-words">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 break-words">
       {children}
     </a>
   );
@@ -110,31 +111,6 @@ function Refs({ items }: { items: { href: string; label: string }[] }) {
 const H2 = "text-xl md:text-2xl font-bold text-gray-900 mb-4 border-b-2 border-violet-200 pb-2";
 const H3 = "text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3";
 const P = "text-gray-700 leading-relaxed mb-4";
-const TH = "border border-gray-200 px-3 py-2 text-left font-bold text-gray-800";
-const TD = "border border-gray-200 px-3 py-2 align-top leading-relaxed";
-
-function Table({ head, rows }: { head: [string, string]; rows: [string, string][] }) {
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <thead>
-          <tr className="bg-violet-50">
-            <th scope="col" className={TH}>{head[0]}</th>
-            <th scope="col" className={TH}>{head[1]}</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-700">
-          {rows.map((r, i) => (
-            <tr key={r[0]} className={i % 2 === 1 ? "bg-gray-50" : undefined}>
-              <td className={TD}>{r[0]}</td>
-              <td className={TD}>{r[1]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 export default function Content() {
   return (
@@ -168,8 +144,9 @@ export default function Content() {
       </div>
 
       {/* 冒頭の結論・導入文 */}
+      <KeyPoint>日本国内からFanvue（ファンビュー）を利用して成人向けコンテンツを継続的に販売する場合、営業の実態によっては、風営法に基づく映像送信型性風俗特殊営業の届出が必要となります。</KeyPoint>
       <p className={P}>
-        日本国内からFanvue（ファンビュー）を利用して成人向けコンテンツを継続的に販売する場合、営業の実態によっては、風営法に基づく映像送信型性風俗特殊営業の届出が必要となります。AIで生成した画像や動画のみを販売する場合についても、AI生成であることのみを理由として、届出が不要になるとは限りません。
+        AIで生成した画像や動画のみを販売する場合についても、AI生成であることのみを理由として、届出が不要になるとは限りません。
       </p>
       <p className="text-gray-700 leading-relaxed mb-8">
         AIインフルエンサーの運営が広がるなか、Fanvueの公式規約、風営法、警察庁の解釈運用基準に基づき、届出要否と実務上の注意点を解説します。
@@ -212,13 +189,13 @@ export default function Content() {
         <p className={P}>
           Fanvueは一定の条件のもとでAI生成コンテンツの投稿を認めています。しかし、プラットフォームの利用規約を遵守することと、日本の法令上必要な手続きを履行することは別問題です。国内で成人向けコンテンツを販売する場合、運営形態ごとの届出要否の考え方は次のとおりです。
         </p>
-        <Table
+        <FigureTable
           head={["運営形態", "風営法上の考え方"]}
           rows={[
-            ["非性的なAIモデルの運営", "通常は映像送信型性風俗特殊営業に該当しにくい"],
-            ["成人向けの完全AI生成モデルの運営", "コンテンツの内容や法令上の該当性について個別判断が必要"],
-            ["実在人物の成人向け映像をAI加工して販売", "営業の実態に応じて届出が必要となり得る"],
-            ["実写とAI生成コンテンツの併用", "営業目的やコンテンツの提供方法等に基づく判断が必要"],
+            { icon: "image", label: "非性的なAIモデルの運営", value: "通常は映像送信型性風俗特殊営業に該当しにくい", tone: "none" },
+            { icon: "ai", label: "成人向けの完全AI生成モデルの運営", value: "コンテンツの内容や法令上の該当性について個別判断が必要", tone: "case" },
+            { icon: "face", label: "実在人物の成人向け映像をAI加工して販売", value: "営業の実態に応じて届出が必要となり得る", tone: "need" },
+            { icon: "layers", label: "実写とAI生成コンテンツの併用", value: "営業目的やコンテンツの提供方法等に基づく判断が必要", tone: "case" },
           ]}
         />
         <p className={P}>
@@ -266,12 +243,12 @@ export default function Content() {
 
         <h3 className={H3}>2-2. Fanvueが認める3種類のAIクリエイター</h3>
         <p className={P}>Fanvueの公式ヘルプでは、AIを利用するアカウントを主に次の3種類に分類しています。</p>
-        <Table
+        <FigureTable
           head={["種類", "概要"]}
           rows={[
-            ["Fully AI", "実在人物を描写しない、完全にAIで生成された架空のモデル"],
-            ["AI persona based on a real person", "実在人物の外見等を利用し、AIによる加工を行ったモデル"],
-            ["AI-enhanced creator", "実在するクリエイターが自身のコンテンツの一部にAIを利用する形態"],
+            { icon: "ai", label: "Fully AI", value: "実在人物を描写しない、完全にAIで生成された架空のモデル" },
+            { icon: "face", label: "AI persona based on a real person", value: "実在人物の外見等を利用し、AIによる加工を行ったモデル" },
+            { icon: "user", label: "AI-enhanced creator", value: "実在するクリエイターが自身のコンテンツの一部にAIを利用する形態" },
           ]}
         />
         <p className={P}>類型によって本人確認や実在人物の同意の要件が異なり、いずれもFanvueの規約遵守が前提です。</p>
@@ -312,6 +289,29 @@ export default function Content() {
       {/* sec3 */}
       <section id="sec3" className="mb-12 scroll-mt-24">
         <h2 className={H2}>3. AIモデルの運営形態別に見る風営法の届出要否</h2>
+
+        <Figure title="成人向けコンテンツの作られ方と、届出の考え方" note="いずれも技術の名称だけでは決まらず、映像の内容や営業の実態に応じて判断します。">
+          <div className="space-y-3">
+            <FlowRow
+              title="完全に架空のAI生成モデル"
+              steps={[
+                { icon: "ai", label: "AIが架空のモデルを生成" },
+                { icon: "image", label: "画像・動画" },
+                { icon: "shop", label: "Fanvueで販売" },
+              ]}
+              result={<StatusLabel tone="case">個別判断（必要に応じて管轄警察署へ確認）</StatusLabel>}
+            />
+            <FlowRow
+              title="実在人物の映像をAI加工"
+              steps={[
+                { icon: "video", label: "実在人物の画像・動画" },
+                { icon: "face", label: "AIが顔や外見を加工" },
+                { icon: "shop", label: "Fanvueで販売" },
+              ]}
+              result={<StatusLabel tone="need">営業の実態に応じて届出が必要となり得る</StatusLabel>}
+            />
+          </div>
+        </Figure>
 
         <h3 className={H3}>3-1. 完全に架空のAI生成モデルを運営する場合</h3>
         <p className={P}>
@@ -377,6 +377,18 @@ export default function Content() {
         <p className={P}>
           したがって、日本国内の自宅や事務所からFanvueで画像や動画を販売する場合には、海外サービスであっても風営法への該当性を検討する必要があります。顧客が海外に居住することや外貨で収益を受け取ることのみで、届出が不要になるとも限りません。
         </p>
+        <Figure title="海外サービスを使う場合の考え方" note="サーバーの所在地、顧客の居住地、受け取る通貨だけで届出が不要になるとは限りません。">
+          <div className="space-y-3">
+            <FlowRow
+              steps={[
+                { icon: "building", label: "日本国内の自宅や事務所" },
+                { icon: "globe", label: "海外サービスのFanvue" },
+                { icon: "users", label: "国内外の顧客" },
+              ]}
+              result={<StatusLabel tone="case">国内で営業していれば、風営法への該当性を検討</StatusLabel>}
+            />
+          </div>
+        </Figure>
 
         <h3 className={H3}>4-2. 届出を行うのはFanvueか、それともクリエイターか</h3>
         <p className={P}>
@@ -385,6 +397,16 @@ export default function Content() {
         <p className={P}>
           Fanvueを利用する場合には、アカウント管理者、コンテンツの提供内容を決定する者、収益の帰属等を確認することが重要です。個人、法人、運営代行会社の関与形態によって営業主体が異なる可能性があります。
         </p>
+        <Figure title="営業主体を確認するポイント">
+          <CardGrid
+            cols={3}
+            items={[
+              { icon: "user", title: "アカウント管理者" },
+              { icon: "video", title: "コンテンツの提供内容を決定する者" },
+              { icon: "yen", title: "収益の帰属" },
+            ]}
+          />
+        </Figure>
         <RelatedArticles
           articles={[{ slug: "fantia-fuei", title: "Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？" }]}
         />
@@ -425,6 +447,17 @@ export default function Content() {
       {/* sec5 */}
       <section id="sec5" className="mb-12 scroll-mt-24">
         <h2 className={H2}>5. FanvueでAIモデルを運営する際のその他の法的注意点</h2>
+
+        <Figure title="風営法の届出とは別に確認すること">
+          <CardGrid
+            items={[
+              { icon: "scale", title: "刑法第175条", body: "AI生成や海外の規約で当然に除外されるわけではない" },
+              { icon: "copy", title: "著作権・肖像権・プライバシー", body: "既存の画像や、実在人物と酷似するモデル" },
+              { icon: "face", title: "顔交換・ディープフェイク", body: "実在人物の本人確認と同意" },
+              { icon: "lock", title: "年齢制限・AI表示", body: "18歳未満の利用制限、AIラベルの表示" },
+            ]}
+          />
+        </Figure>
 
         <h3 className={H3}>5-1. 刑法第175条によるわいせつ電磁的記録の規制</h3>
         <p className={P}>
@@ -492,14 +525,14 @@ export default function Content() {
 
         <h3 className={H3}>6-2. 映像送信型性風俗特殊営業の届出に必要な書類</h3>
         <p className={P}>警視庁が公表している主な必要書類は、以下のとおりです。</p>
-        <Table
+        <FigureTable
           head={["必要書類", "概要"]}
           rows={[
-            ["営業開始届出書", "営業者及び営業に関する情報"],
-            ["営業の方法を記載した書類", "コンテンツの提供方法等"],
-            ["事務所の使用権原を証明する書類", "賃貸借契約書、使用承諾書等"],
-            ["住民票", "本籍等の必要な記載があるもの"],
-            ["法人関係書類", "法人の場合の登記事項証明書、定款、役員全員の住民票等"],
+            { icon: "file", label: "営業開始届出書", value: "営業者及び営業に関する情報" },
+            { icon: "video", label: "営業の方法を記載した書類", value: "コンテンツの提供方法等" },
+            { icon: "building", label: "事務所の使用権原を証明する書類", value: "賃貸借契約書、使用承諾書等" },
+            { icon: "user", label: "住民票", value: "本籍等の必要な記載があるもの" },
+            { icon: "contract", label: "法人関係書類", value: "法人の場合の登記事項証明書、定款、役員全員の住民票等" },
           ]}
         />
         <p className={P}>営業形態や管轄警察署によって追加資料が求められる場合があります。</p>
@@ -511,6 +544,16 @@ export default function Content() {
         <p className={P}>
           風営法施行規則第58条第2項では、営業開始予定日の10日前までに営業開始届出書を提出することが定められています。
         </p>
+        <Figure title="届出から営業開始までの流れ">
+          <Steps
+            items={[
+              { title: "必要書類を準備" },
+              { title: "管轄警察署に提出", body: "営業開始予定日の10日前まで" },
+              { title: "営業開始" },
+              { title: "開始後も規制を遵守", body: "18歳未満の利用制限等" },
+            ]}
+          />
+        </Figure>
         <p className={P}>
           AIモデルを利用する事業では従来の実写販売とは異なる確認事項も生じ得るため、事業計画の段階から手続きを検討することが望ましいでしょう。
         </p>
@@ -534,10 +577,10 @@ export default function Content() {
         <div className="space-y-4">
           {meta.faqs!.map((f, i) => (
             <div key={f.question} className="bg-white border border-gray-200 rounded-xl p-5">
-              <h3 className="font-bold text-gray-900 mb-2">
+              <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
                 Q{i + 1}. {f.question}
               </h3>
-              <p className="text-gray-700 leading-relaxed">{f.answer}</p>
+              <Answer>{f.answer}</Answer>
             </div>
           ))}
         </div>

@@ -3,6 +3,7 @@ import type { PostMeta } from "./index";
 import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import ConsultButtons from "../components/ConsultButtons";
+import { Answer, CardGrid, DecisionSteps, Figure, FigureTable, FlowRow, KeyPoint, StatusLabel, Steps } from "../components/ArticleFigures";
 import RelatedArticles from "../components/RelatedArticles";
 import Image from "next/image";
 import Link from "next/link";
@@ -132,8 +133,9 @@ export default function Content() {
           1. AI生成のアダルト画像・動画に風営法の届出は必要？
         </h2>
 
+        <KeyPoint>AIの使用自体で届出の要否が決まるわけではありません。</KeyPoint>
         <p className="text-gray-700 leading-relaxed mb-4">
-          AIの使用自体で届出の要否が決まるわけではありません。実在する人物を撮影した映像をAIで加工した場合と、実在しない人物をAIで生成した場合とでは、風営法上の評価が異なる可能性があります。
+          実在する人物を撮影した映像をAIで加工した場合と、実在しない人物をAIで生成した場合とでは、風営法上の評価が異なる可能性があります。
         </p>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3">1-1. AI生成コンテンツの届出要否一覧</h3>
@@ -141,45 +143,18 @@ export default function Content() {
           日本国内で性的好奇心をそそる映像の提供を主とする有料配信事業を営む場合を前提とすると、現行法に基づく届出の要否は、概ね以下のように整理できます。
         </p>
 
-        <div className="my-6 overflow-x-auto">
-          <table className="w-full text-sm md:text-base border-collapse">
-            <thead>
-              <tr className="bg-violet-50">
-                <th className="border border-gray-200 px-3 py-2 text-left font-bold text-gray-800">コンテンツの種類</th>
-                <th className="border border-gray-200 px-3 py-2 text-left font-bold text-gray-800">届出の要否</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-700">
-              <tr>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">実在する人物の性的な写真・動画</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">原則必要</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">実写映像の顔をAIで変換したもの</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">原則必要</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">実写映像とAI生成映像を組み合わせたもの</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">個別判断</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">完全AI生成の実写風画像・動画</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">所轄警察署への事前確認を推奨</td>
-              </tr>
-              <tr>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">架空の人物を描いたAIイラスト・アニメ</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">対象外と解する余地が大きい</td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">性的な内容を含まないAIモデルの画像・動画</td>
-                <td className="border border-gray-200 px-3 py-2 align-top leading-relaxed">原則不要</td>
-              </tr>
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs md:text-sm text-gray-500 leading-relaxed">
-            ※日本国内で性的好奇心をそそる映像の提供を主とする有料配信事業を営む場合を前提とした整理です。
-          </p>
-        </div>
+        <FigureTable
+          head={["コンテンツの種類", "届出の要否"]}
+          rows={[
+            { icon: "video", label: "実在する人物の性的な写真・動画", value: "原則必要", tone: "need" },
+            { icon: "face", label: "実写映像の顔をAIで変換したもの", value: "原則必要", tone: "need" },
+            { icon: "layers", label: "実写映像とAI生成映像を組み合わせたもの", value: "個別判断", tone: "case" },
+            { icon: "ai", label: "完全AI生成の実写風画像・動画", value: "所轄警察署への事前確認を推奨", tone: "case" },
+            { icon: "avatar", label: "架空の人物を描いたAIイラスト・アニメ", value: "対象外と解する余地が大きい", tone: "none" },
+            { icon: "image", label: "性的な内容を含まないAIモデルの画像・動画", value: "原則不要", tone: "none" },
+          ]}
+          note="※日本国内で性的好奇心をそそる映像の提供を主とする有料配信事業を営む場合を前提とした整理です。"
+        />
 
         <p className="text-gray-700 leading-relaxed mb-4">
           上記は現行法と公表資料に基づく実務上の整理で、警察庁が類型ごとに示した判断基準ではありません。実写風の完全AI生成コンテンツは、営業開始前の個別確認が望ましいでしょう。
@@ -209,12 +184,16 @@ export default function Content() {
         <p className="text-gray-700 leading-relaxed mb-4">
           届出の要否は、主に次の点から検討します。
         </p>
-        <ul className="list-disc pl-5 space-y-1.5 text-gray-700 leading-relaxed mb-4">
-          <li>専ら性的好奇心をそそることを目的としているか</li>
-          <li>法律が規定する性的な行為や人の姿態の映像を提供しているか</li>
-          <li>インターネット等の電気通信設備を用いて顧客に映像を伝達しているか</li>
-          <li>これらを営業として行っているか</li>
-        </ul>
+        <Figure title="届出の要否を検討するポイント">
+          <CardGrid
+            items={[
+              { icon: "eye", title: "専ら性的好奇心をそそることを目的としているか" },
+              { icon: "video", title: "法律が規定する性的な行為や人の姿態の映像を提供しているか" },
+              { icon: "signal", title: "インターネット等の電気通信設備を用いて顧客に映像を伝達しているか" },
+              { icon: "shop", title: "これらを営業として行っているか" },
+            ]}
+          />
+        </Figure>
         <p className="text-gray-700 leading-relaxed mb-4">
           月額制か都度販売かだけで結論が変わるものではありません。
         </p>
@@ -244,7 +223,7 @@ export default function Content() {
             href="https://laws.e-gov.go.jp/law/323AC0000000122"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             風営法（e-Gov法令検索）
           </a>
@@ -253,7 +232,7 @@ export default function Content() {
             href="https://www.npa.go.jp/laws/notification/seian/hoan/hoantsutatu2/R080701kaisiyaku.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             警察庁・解釈運用基準（2026年7月1日）
           </a>
@@ -274,6 +253,38 @@ export default function Content() {
         <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 border-b-2 border-violet-200 pb-2">
           3. ケース別に見るAI生成画像・動画の届出要否
         </h2>
+
+        <Figure title="成人向けコンテンツの作られ方と、届出の考え方" note="いずれも技術の名称だけでは決まらず、映像の内容や営業の実態に応じて判断します。">
+          <div className="space-y-3">
+            <FlowRow
+              title="完全AI生成の実写風モデル"
+              steps={[
+                { icon: "ai", label: "AIが架空の人物を生成" },
+                { icon: "image", label: "実写風の画像・動画" },
+                { icon: "shop", label: "継続して販売" },
+              ]}
+              result={<StatusLabel tone="case">所轄警察署への事前確認を推奨</StatusLabel>}
+            />
+            <FlowRow
+              title="実在する人物をAI加工"
+              steps={[
+                { icon: "video", label: "実在人物の撮影映像" },
+                { icon: "face", label: "AIが顔や身体を加工" },
+                { icon: "shop", label: "販売・配信" },
+              ]}
+              result={<StatusLabel tone="need">風営法に該当する営業であれば原則必要</StatusLabel>}
+            />
+            <FlowRow
+              title="AIイラスト・アニメ・3DCG"
+              steps={[
+                { icon: "ai", label: "AIがキャラクターを生成" },
+                { icon: "avatar", label: "明らかに非実写の作品" },
+                { icon: "shop", label: "販売" },
+              ]}
+              result={<StatusLabel tone="none">対象外と解する余地が大きい</StatusLabel>}
+            />
+          </div>
+        </Figure>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3">3-1. AIで架空の実写風モデルを生成する場合</h3>
         <p className="text-gray-700 leading-relaxed mb-4">
@@ -326,66 +337,39 @@ export default function Content() {
         </p>
 
         {/* 判定図（補足） */}
-        <div className="my-8 border border-gray-200 rounded-xl p-4 md:p-6 bg-gray-50">
-          <p className="font-bold text-gray-800 mb-1">届出要否の判定図（補足）</p>
-          <p className="text-sm text-gray-600 leading-relaxed mb-4">
+        <Figure
+          title="届出要否の判定図（補足）"
+          note="2026年12月24日時点の公表情報に基づく実務上の整理。個別判断が必要です。"
+        >
+          <p className="mb-4 text-sm text-gray-600 leading-relaxed">
             上記の整理を、営業内容から順に確認する形でまとめると次のとおりです。
           </p>
-
-          <ol className="space-y-4">
-            <li className="bg-white border border-gray-200 rounded-lg p-4">
-              <p className="font-bold text-gray-900 mb-2">
-                ステップ1　風営法第2条第8項の内容・目的・営業要件を満たす可能性があるか
-              </p>
-              <ul className="space-y-1.5 text-gray-700 leading-relaxed">
-                <li>
-                  <span className="font-bold text-gray-800">該当しないと考えられる</span>
-                  ：原則として対象外。ただし他の法令は別途確認が必要。
-                </li>
-                <li>
-                  <span className="font-bold text-gray-800">該当する可能性がある</span>
-                  ：ステップ2へ。
-                </li>
-              </ul>
-            </li>
-
-            <li className="bg-white border border-gray-200 rounded-lg p-4">
-              <p className="font-bold text-gray-900 mb-2">
-                ステップ2　実在する人物の撮影映像・身体・行為を提供映像に使用しているか
-              </p>
-              <ul className="space-y-1.5 text-gray-700 leading-relaxed">
-                <li>
-                  <span className="font-bold text-gray-800">はい</span>
-                  ：AI加工・顔交換でも原則として届出が必要と考えられる。
-                </li>
-                <li>
-                  <span className="font-bold text-gray-800">いいえ</span>
-                  ：ステップ3へ。
-                </li>
-              </ul>
-            </li>
-
-            <li className="bg-white border border-gray-200 rounded-lg p-4">
-              <p className="font-bold text-gray-900 mb-2">
-                ステップ3　完全AI生成の実写風・高度に写実的な映像か
-              </p>
-              <ul className="space-y-1.5 text-gray-700 leading-relaxed">
-                <li>
-                  <span className="font-bold text-gray-800">はい</span>
-                  ：所轄警察署に事前確認。
-                </li>
-                <li>
-                  <span className="font-bold text-gray-800">いいえ</span>
-                  ：非実写の創作物は対象外と解する余地が大きいが、個別の営業実態を確認。
-                </li>
-              </ul>
-            </li>
-          </ol>
-
-          <p className="mt-4 text-xs md:text-sm text-gray-500 leading-relaxed">
-            2026年12月24日時点の公表情報に基づく実務上の整理。個別判断が必要です。
-          </p>
-        </div>
+          <DecisionSteps
+            items={[
+              {
+                question: "風営法第2条第8項の内容・目的・営業要件を満たす可能性があるか",
+                answers: [
+                  { condition: "該当しないと考えられる", result: "原則として対象外。ただし他の法令は別途確認が必要。", tone: "none" },
+                  { condition: "該当する可能性がある", result: "ステップ2へ。" },
+                ],
+              },
+              {
+                question: "実在する人物の撮影映像・身体・行為を提供映像に使用しているか",
+                answers: [
+                  { condition: "はい", result: "AI加工・顔交換でも原則として届出が必要と考えられる。", tone: "need" },
+                  { condition: "いいえ", result: "ステップ3へ。" },
+                ],
+              },
+              {
+                question: "完全AI生成の実写風・高度に写実的な映像か",
+                answers: [
+                  { condition: "はい", result: "所轄警察署に事前確認。", tone: "case" },
+                  { condition: "いいえ", result: "非実写の創作物は対象外と解する余地が大きいが、個別の営業実態を確認。", tone: "none" },
+                ],
+              },
+            ]}
+          />
+        </Figure>
       </section>
 
       {/* sec4 */}
@@ -421,7 +405,7 @@ export default function Content() {
           各プラットフォームの成人向けAIコンテンツに関する方針は、以下のとおりです。
         </p>
 
-        <div className="my-6 overflow-x-auto">
+        <div className="my-10 md:my-12 overflow-x-auto">
           <table className="w-full text-sm md:text-base border-collapse">
             <thead>
               <tr className="bg-violet-50">
@@ -436,7 +420,7 @@ export default function Content() {
                     href="https://help.fanvue.com/en/articles/9538738-ai-content-on-fanvue-what-s-allowed"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     Fanvue
                   </a>
@@ -449,7 +433,7 @@ export default function Content() {
                     href="https://support.myfans.jp/hc/ja/articles/17628506069263"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     myfans
                   </a>
@@ -468,7 +452,7 @@ export default function Content() {
                     href="https://help.fansly.com/en/articles/12315578-ai-generated-content-on-fansly"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     Fansly
                   </a>
@@ -481,7 +465,7 @@ export default function Content() {
                     href="https://support.patreon.com/hc/en-us/articles/34055590411789"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     Patreon
                   </a>
@@ -494,7 +478,7 @@ export default function Content() {
                     href="https://help.fantia.jp/guideline"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     Fantia
                   </a>
@@ -509,7 +493,7 @@ export default function Content() {
                     href="https://fanbox.pixiv.help/hc/ja/articles/13239721816217"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-violet-700 hover:underline"
+                    className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
                   >
                     pixivFANBOX
                   </a>
@@ -526,7 +510,7 @@ export default function Content() {
               href="https://www.vox.com/culture/492604/ai-deepfake-gay-influencers-tiktok-thirst-traps"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-violet-700 hover:underline"
+              className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
             >
               同社広報担当者の発言を掲載した報道
             </a>
@@ -559,6 +543,17 @@ export default function Content() {
         <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 border-b-2 border-violet-200 pb-2">
           5. AI生成のアダルト画像・動画の販売で注意すべきその他の法律
         </h2>
+
+        <Figure title="風営法の届出とは別に確認すること">
+          <CardGrid
+            items={[
+              { icon: "scale", title: "刑法第175条", body: "AI生成画像でも問題となり得る" },
+              { icon: "face", title: "肖像権・プライバシー・名誉", body: "第三者の顔写真等の無断利用" },
+              { icon: "copy", title: "著作権", body: "素材に使う写真・イラスト・映像" },
+              { icon: "lock", title: "未成年者に関する描写", body: "法令と規約の双方で制限" },
+            ]}
+          />
+        </Figure>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3">5-1. 刑法第175条（わいせつ物頒布等）</h3>
         <p className="text-gray-700 leading-relaxed mb-4">
@@ -595,7 +590,7 @@ export default function Content() {
             href="https://laws.e-gov.go.jp/law/140AC0000000045"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             刑法（e-Gov法令検索）
           </a>
@@ -604,7 +599,7 @@ export default function Content() {
             href="https://www.cao.go.jp/minister/2411_m_kiuchi/kaiken/20250415kaiken.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             内閣府・2025年4月15日記者会見
           </a>
@@ -613,7 +608,7 @@ export default function Content() {
             href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             文化庁・AIと著作権について
           </a>
@@ -622,7 +617,7 @@ export default function Content() {
             href="https://laws.e-gov.go.jp/law/411AC0100000052"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             児童買春・児童ポルノ禁止法（e-Gov法令検索）
           </a>
@@ -631,7 +626,7 @@ export default function Content() {
             href="https://laws.e-gov.go.jp/law/129AC0000000089"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             民法（e-Gov法令検索）
           </a>
@@ -661,14 +656,35 @@ export default function Content() {
         <p className="text-gray-700 leading-relaxed mb-4">
           届出の要否を確認する際には、次の事項を整理しておきましょう。
         </p>
-        <ul className="list-disc pl-5 space-y-1.5 text-gray-700 leading-relaxed mb-4">
-          <li>営業主体となる個人または法人</li>
-          <li>プラットフォームと営業に使用するURL</li>
-          <li>販売予定のコンテンツの内容</li>
-          <li>完全AI生成か、実写映像を加工したものか</li>
-          <li>特定の実在人物の画像や映像の使用の有無</li>
-          <li>月額課金、都度課金等の販売方法</li>
-          <li>営業の本拠となる事務所の所在地</li>
+        <ul className="bg-white border border-gray-200 rounded-xl p-4 md:p-5 space-y-2 text-gray-700 leading-relaxed mb-4">
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>営業主体となる個人または法人</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>プラットフォームと営業に使用するURL</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>販売予定のコンテンツの内容</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>完全AI生成か、実写映像を加工したものか</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>特定の実在人物の画像や映像の使用の有無</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>月額課金、都度課金等の販売方法</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span className="text-violet-600 font-bold shrink-0" aria-hidden="true">☐</span>
+            <span>営業の本拠となる事務所の所在地</span>
+          </li>
         </ul>
         <p className="text-gray-700 leading-relaxed mb-4">
           外観だけでは完全AI生成と実写加工を区別できない場合もあるため、制作方法を説明できるようにしておくことが重要です。
@@ -683,6 +699,15 @@ export default function Content() {
         <p className="text-gray-700 leading-relaxed mb-4">
           映像送信型性風俗特殊営業を営む場合には、風営法第31条の7および同法施行規則第58条に基づき、営業開始日の10日前までに届出を行う必要があります。
         </p>
+        <Figure title="届出から営業開始までの流れ">
+          <Steps
+            items={[
+              { title: "必要書類を準備" },
+              { title: "管轄警察署に提出", body: "営業開始日の10日前まで" },
+              { title: "営業開始" },
+            ]}
+          />
+        </Figure>
         <p className="text-gray-700 leading-relaxed mb-4">
           主な必要書類は以下のとおりです。
         </p>
@@ -706,7 +731,7 @@ export default function Content() {
             href="https://laws.e-gov.go.jp/law/360M50400000001"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             風営法施行規則（e-Gov法令検索）
           </a>
@@ -715,7 +740,7 @@ export default function Content() {
             href="https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/fuzoku/todokede.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-violet-700 hover:underline"
+            className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
           >
             警視庁・性風俗関連特殊営業の届出
           </a>
@@ -743,44 +768,44 @@ export default function Content() {
 
         <div className="space-y-4">
           <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h3 className="font-bold text-gray-900 mb-2">
+            <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
               Q1. AI美女の画像を有料販売するだけでも風営法の届出は必要ですか？
             </h3>
-            <p className="text-gray-700 leading-relaxed">
+            <Answer>
               画像販売であることだけで届出の要否は決まりません。画像の内容、生成方法、実在人物の使用の有無、営業実態等を踏まえて判断します。
-            </p>
+            </Answer>
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h3 className="font-bold text-gray-900 mb-2">
+            <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
               Q2. 全てAIで生成した架空の人物であれば届出は不要ですか？
             </h3>
-            <p className="text-gray-700 leading-relaxed">
+            <Answer>
               完全AI生成の実写風画像に関する明示的な判断基準は確認できません。所轄警察署への事前確認をおすすめします。
-            </p>
+            </Answer>
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h3 className="font-bold text-gray-900 mb-2">
+            <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
               Q3. 顔だけAIで変換してライブ配信する場合、届出は必要ですか？
             </h3>
-            <p className="text-gray-700 leading-relaxed">
+            <Answer>
               法の定義に該当する実写の性的映像を営業として配信する場合、顔をAIで変換していても原則として届出が必要と考えられます。
-            </p>
+            </Answer>
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h3 className="font-bold text-gray-900 mb-2">
+            <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
               Q4. 海外のAIコンテンツ販売サイトを利用する場合も届出は必要ですか？
             </h3>
-            <p className="text-gray-700 leading-relaxed">
+            <Answer>
               日本国内で映像送信型性風俗特殊営業を営んでいる場合は、海外のプラットフォームを利用していても届出の対象となり得ます。
-            </p>
+            </Answer>
           </div>
           <div className="bg-white border border-gray-200 rounded-xl p-5">
-            <h3 className="font-bold text-gray-900 mb-2">
+            <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
               Q5. AI生成画像を無料で公開する場合も届出は必要ですか？
             </h3>
-            <p className="text-gray-700 leading-relaxed">
+            <Answer>
               非営利の個人的な公開と、有料会員への誘導を伴う営業では評価が異なり得ます。無料という理由だけでなく、営業全体から判断する必要があります。
-            </p>
+            </Answer>
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import AuthorBlock from "../components/AuthorBlock";
 import Breadcrumb from "../components/Breadcrumb";
 import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
+import { Answer, CardGrid, Figure, FigureTable, FlowRow, KeyPoint, StatusLabel, Steps } from "../components/ArticleFigures";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -116,7 +117,7 @@ const FAQ_REFS: Record<number, { href: string; label: string }[]> = {
 
 function Ext({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-violet-700 hover:underline break-words">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 break-words">
       {children}
     </a>
   );
@@ -139,31 +140,6 @@ function Refs({ items }: { items: { href: string; label: string }[] }) {
 const H2 = "text-xl md:text-2xl font-bold text-gray-900 mb-4 border-b-2 border-violet-200 pb-2";
 const H3 = "text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3";
 const P = "text-gray-700 leading-relaxed mb-4";
-const TH = "border border-gray-200 px-3 py-2 text-left font-bold text-gray-800";
-const TD = "border border-gray-200 px-3 py-2 align-top leading-relaxed";
-
-function Table({ head, rows }: { head: [string, string]; rows: [string, string][] }) {
-  return (
-    <div className="my-6 overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <thead>
-          <tr className="bg-violet-50">
-            <th scope="col" className={TH}>{head[0]}</th>
-            <th scope="col" className={TH}>{head[1]}</th>
-          </tr>
-        </thead>
-        <tbody className="text-gray-700">
-          {rows.map((r, i) => (
-            <tr key={r[0]} className={i % 2 === 1 ? "bg-gray-50" : undefined}>
-              <td className={TD}>{r[0]}</td>
-              <td className={TD}>{r[1]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 export default function Content() {
   return (
@@ -198,7 +174,7 @@ export default function Content() {
 
       {/* 冒頭の結論・導入文 */}
       <p className={P}>
-        myfans（マイファンズ）は、一定の条件のもとでAI生成画像や動画の投稿を認めているファンクラブ型のプラットフォームです。ただし、myfansの利用規約第1条第5号では主催者の定義に映像送信型性風俗特殊営業の届出を含め、第2条第5項では主催者としての登録申込みに際し、届出済みであることを表明保証する旨を定めています。完全AI生成の成人向けコンテンツであっても、風営法上の届出要否とmyfans独自の登録条件を区別して確認する必要があります。
+        myfans（マイファンズ）は、一定の条件のもとでAI生成画像や動画の投稿を認めているファンクラブ型のプラットフォームです。ただし、myfansの利用規約第1条第5号では主催者の定義に映像送信型性風俗特殊営業の届出を含め、第2条第5項では主催者としての登録申込みに際し、届出済みであることを表明保証する旨を定めています。
       </p>
       <Refs
         items={[
@@ -206,6 +182,8 @@ export default function Content() {
           { href: URL_AI_GUIDE, label: "myfans AIコンテンツガイドライン" },
         ]}
       />
+
+      <KeyPoint>完全AI生成の成人向けコンテンツであっても、風営法上の届出要否とmyfans独自の登録条件を区別して確認する必要があります。</KeyPoint>
       <p className={P}>
         行政書士の実務上の視点からは、①営業について風営法上の届出が必要か、②myfansの契約上の登録条件を満たしているか、③販売するコンテンツ自体が刑法や著作権法等に照らして適法か、という3つの観点を分けて検討することが重要です。いずれか一つを満たしても、他の条件まで満たしたことにはなりません。
       </p>
@@ -263,14 +241,14 @@ export default function Content() {
         <p className={P}>
           国内でこれを営む場合は同法第31条の7に基づく届出が必要です。警察庁の解釈運用基準では静止映像も対象に含みます。AI生成コンテンツの販売については次のように整理できます。
         </p>
-        <Table
+        <FigureTable
           head={["コンテンツの種類", "風営法上の届出要否の考え方"]}
           rows={[
-            ["非性的なAI生成画像・動画", "通常は規制対象とならない"],
-            ["実写風の完全AI生成成人向け画像・動画", "個別判断が必要"],
-            ["成人向けAIイラスト・アニメーション", "表現の内容に応じて個別判断"],
-            ["実在人物の成人向け映像をAI加工したもの", "法令上の要件を満たす場合は原則必要"],
-            ["実写とAI生成コンテンツの併用", "営業の目的・実態に基づき判断"],
+            { icon: "image", label: "非性的なAI生成画像・動画", value: "通常は規制対象とならない", tone: "none" },
+            { icon: "ai", label: "実写風の完全AI生成成人向け画像・動画", value: "個別判断が必要", tone: "case" },
+            { icon: "avatar", label: "成人向けAIイラスト・アニメーション", value: "表現の内容に応じて個別判断", tone: "case" },
+            { icon: "face", label: "実在人物の成人向け映像をAI加工したもの", value: "法令上の要件を満たす場合は原則必要", tone: "need" },
+            { icon: "layers", label: "実写とAI生成コンテンツの併用", value: "営業の目的・実態に基づき判断", tone: "case" },
           ]}
         />
         <p className={P}>
@@ -318,14 +296,14 @@ export default function Content() {
         />
 
         <h3 className={H3}>2-2. AIコンテンツガイドラインの対象となる生成・加工方法</h3>
-        <Table
+        <FigureTable
           head={["生成・加工方法", "AIコンテンツガイドラインの適用"]}
           rows={[
-            ["画像・動画・音声生成AIによる制作", "対象"],
-            ["AIによる顔・身体・音声の合成や置き換え", "対象"],
-            ["実写の大幅な追加・削除・改変", "対象"],
-            ["一般的な肌補正・明るさ・色味の調整", "対象外"],
-            ["被写体を変えない背景のぼかし等", "対象外"],
+            { icon: "ai", label: "画像・動画・音声生成AIによる制作", value: "対象", tone: "need" },
+            { icon: "face", label: "AIによる顔・身体・音声の合成や置き換え", value: "対象", tone: "need" },
+            { icon: "layers", label: "実写の大幅な追加・削除・改変", value: "対象", tone: "need" },
+            { icon: "image", label: "一般的な肌補正・明るさ・色味の調整", value: "対象外", tone: "none" },
+            { icon: "image", label: "被写体を変えない背景のぼかし等", value: "対象外", tone: "none" },
           ]}
         />
         <p className={P}>
@@ -343,14 +321,18 @@ export default function Content() {
         <p className={P}>
           myfansでは、主に以下の内容を含むAI生成コンテンツが禁止されています。
         </p>
-        <ul className="list-disc pl-5 space-y-1.5 text-gray-700 leading-relaxed mb-4">
-          <li>未成年者、または未成年者と受け取られる人物の描写</li>
-          <li>本人の許諾を得ていない実在人物の利用</li>
-          <li>実在人物が行っていない行為を本人が行ったように見せるもの</li>
-          <li>第三者へのなりすましや誤認を招く虚偽の内容</li>
-          <li>著作権、商標権等を侵害するもの</li>
-          <li>品質が著しく低いものや類似コンテンツの大量投稿</li>
-        </ul>
+        <Figure title="myfansで禁止されているAI生成コンテンツ">
+          <CardGrid
+            items={[
+              { icon: "ban", title: "未成年者、または未成年者と受け取られる人物の描写" },
+              { icon: "ban", title: "本人の許諾を得ていない実在人物の利用" },
+              { icon: "ban", title: "実在人物が行っていない行為を本人が行ったように見せるもの" },
+              { icon: "ban", title: "第三者へのなりすましや誤認を招く虚偽の内容" },
+              { icon: "ban", title: "著作権、商標権等を侵害するもの" },
+              { icon: "ban", title: "品質が著しく低いものや類似コンテンツの大量投稿" },
+            ]}
+          />
+        </Figure>
         <p className={P}>
           制限は有料・無料の双方に適用されます。架空の人物であることや、本人の同意を得ていることだけで、あらゆる生成・加工が認められるわけではありません。
         </p>
@@ -413,13 +395,13 @@ export default function Content() {
         <p className={P}>
           届出に関する法令上の判断、myfansの契約上の条件、コンテンツ自体の適法性という3つの判断軸を分けて整理すると、以下のようになります。なお、myfansによる個別の投稿審査も、契約上の条件の一環として確認が必要です。
         </p>
-        <Table
+        <FigureTable
           head={["確認事項", "判断の基準"]}
           rows={[
-            ["風営法上の届出義務", "法令及び営業の実態"],
-            ["myfansの登録条件", "利用規約第1条第5号・第2条第5項及び運営会社の取扱い"],
-            ["コンテンツ自体の適法性", "刑法、著作権法その他の関係法令、肖像権・プライバシー等"],
-            ["個別コンテンツの投稿可否（myfans独自の審査）", "コンテンツガイドライン及び審査基準"],
+            { icon: "shield", label: "風営法上の届出義務", value: "法令及び営業の実態" },
+            { icon: "contract", label: "myfansの登録条件", value: "利用規約第1条第5号・第2条第5項及び運営会社の取扱い" },
+            { icon: "scale", label: "コンテンツ自体の適法性", value: "刑法、著作権法その他の関係法令、肖像権・プライバシー等" },
+            { icon: "screen", label: "個別コンテンツの投稿可否（myfans独自の審査）", value: "コンテンツガイドライン及び審査基準" },
           ]}
         />
         <p className={P}>
@@ -431,6 +413,14 @@ export default function Content() {
         <p className={P}>
           一方、利用規約第12条第4項では、禁止コンテンツに該当する疑いがあると運営会社が判断した場合や第三者からの通報があった場合に、主催者に対して映像送信型性風俗特殊営業届出書等の証明資料の提出を求めることができる旨が定められています。これは登録時の一律の書類提出義務とは異なる規定です。
         </p>
+        <Figure title="利用規約で届出が関わる場面">
+          <CardGrid
+            items={[
+              { icon: "contract", title: "主催者として登録を申し込むとき", body: "届出済みであることを表明保証する（第2条第5項）" },
+              { icon: "file", title: "禁止コンテンツの疑いや通報があったとき", body: "届出書等の証明資料の提出を求められることがある（第12条第4項）" },
+            ]}
+          />
+        </Figure>
         <Refs
           items={[
             { href: URL_TERMS, label: "myfans利用規約（第12条第4項）" },
@@ -459,6 +449,38 @@ export default function Content() {
       {/* sec4 */}
       <section id="sec4" className="mb-12 scroll-mt-24">
         <h2 className={H2}>4. AI生成コンテンツの種類別に見る風営法の届出要否</h2>
+
+        <Figure title="成人向けコンテンツの作られ方と、届出の考え方" note="いずれも技術の名称だけでは決まらず、映像の内容や営業の実態に応じて判断します。">
+          <div className="space-y-3">
+            <FlowRow
+              title="実写風の完全AI生成"
+              steps={[
+                { icon: "ai", label: "AIが架空の人物を生成" },
+                { icon: "image", label: "実写風の画像・動画" },
+                { icon: "shop", label: "myfansで販売" },
+              ]}
+              result={<StatusLabel tone="case">個別判断（必要に応じて管轄警察署へ確認）</StatusLabel>}
+            />
+            <FlowRow
+              title="AIイラスト・アニメーション"
+              steps={[
+                { icon: "ai", label: "AIがキャラクターを生成" },
+                { icon: "avatar", label: "非実写の画像・動画" },
+                { icon: "shop", label: "myfansで販売" },
+              ]}
+              result={<StatusLabel tone="case">表現の内容に応じて個別判断</StatusLabel>}
+            />
+            <FlowRow
+              title="実在人物の画像・動画をAI加工"
+              steps={[
+                { icon: "video", label: "実在人物の画像・動画" },
+                { icon: "face", label: "AIが顔などを加工" },
+                { icon: "shop", label: "myfansで販売" },
+              ]}
+              result={<StatusLabel tone="need">法令上の要件を満たす場合は原則必要</StatusLabel>}
+            />
+          </div>
+        </Figure>
 
         <h3 className={H3}>4-1. 実写風の完全AI生成画像・動画を販売する場合</h3>
         <p className={P}>
@@ -519,6 +541,17 @@ export default function Content() {
       {/* sec5 */}
       <section id="sec5" className="mb-12 scroll-mt-24">
         <h2 className={H2}>5. myfansで事業を行う場合のその他の法的注意点</h2>
+
+        <Figure title="風営法の届出とは別に確認すること">
+          <CardGrid
+            items={[
+              { icon: "scale", title: "刑法第175条", body: "AI生成物にも適用され得る" },
+              { icon: "face", title: "肖像権・プライバシー・名誉", body: "実在人物の顔や身体、音声等の利用" },
+              { icon: "copy", title: "著作権", body: "既存の画像やキャラクター等との関係" },
+              { icon: "lock", title: "未成年者の保護・本人確認", body: "18歳以上の確認、出演者全員の同意" },
+            ]}
+          />
+        </Figure>
 
         <h3 className={H3}>5-1. 刑法第175条によるわいせつ電磁的記録の規制</h3>
         <p className={P}>
@@ -596,19 +629,29 @@ export default function Content() {
         <p className={P}>
           警視庁が公表している主な必要書類は以下のとおりです。
         </p>
-        <Table
+        <FigureTable
           head={["必要書類", "概要"]}
           rows={[
-            ["営業開始届出書", "営業者・営業内容に関する情報"],
-            ["営業の方法を記載した書類", "コンテンツの提供方法等"],
-            ["事務所の使用権原に関する書類", "賃貸借契約書、使用承諾書等"],
-            ["住民票", "本籍等の必要な記載があるもの"],
-            ["法人関係書類", "法人の場合の定款、登記事項証明書、役員全員の住民票等"],
+            { icon: "file", label: "営業開始届出書", value: "営業者・営業内容に関する情報" },
+            { icon: "video", label: "営業の方法を記載した書類", value: "コンテンツの提供方法等" },
+            { icon: "building", label: "事務所の使用権原に関する書類", value: "賃貸借契約書、使用承諾書等" },
+            { icon: "user", label: "住民票", value: "本籍等の必要な記載があるもの" },
+            { icon: "contract", label: "法人関係書類", value: "法人の場合の定款、登記事項証明書、役員全員の住民票等" },
           ]}
         />
         <p className={P}>
           届出が必要な場合には、風営法施行規則第58条第2項に基づき、営業開始予定日の10日前までに事務所所在地を管轄する警察署を通じ公安委員会に届け出ます。
         </p>
+        <Figure title="届出から営業開始までの流れ">
+          <Steps
+            items={[
+              { title: "必要書類を準備" },
+              { title: "管轄警察署に提出", body: "営業開始予定日の10日前まで" },
+              { title: "営業開始" },
+              { title: "開始後も規制を遵守", body: "18歳未満の利用制限等" },
+            ]}
+          />
+        </Figure>
 
         <h3 className={H3}>6-4. 既に別のプラットフォームで届出を行っている場合</h3>
         <p className={P}>
@@ -668,10 +711,10 @@ export default function Content() {
         <div className="space-y-4">
           {meta.faqs!.map((f, i) => (
             <div key={f.question} id={`q${i + 1}`} className="bg-white border border-gray-200 rounded-xl p-5 scroll-mt-24">
-              <h3 className="font-bold text-gray-900 mb-2">
+              <h3 className="font-bold text-gray-900 mb-3 pb-3 border-b border-gray-200">
                 Q{i + 1}. {f.question}
               </h3>
-              <p className="text-gray-700 leading-relaxed">{f.answer}</p>
+              <Answer>{f.answer}</Answer>
               {FAQ_REFS[i + 1] && (
                 <div className="mt-3">
                   <Refs items={FAQ_REFS[i + 1]} />

@@ -18,6 +18,10 @@ const ICONS = {
   cloud: "M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500 4.300 4.300 0 0 1 17.500 18z",
   screen: "M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 20h8M12 16v4",
   eye: "M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  ban: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.700 5.700l12.600 12.600",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18",
+  image: "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8.500 10a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM3 17l5-5 4 4 3-3 6 5",
+  yen: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.500 7.500 12 12l3.500-4.500M12 12v5M9 12.500h6M9 15h6",
   layers: "M12 3 3 8l9 5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
   signal: "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8 16a5.500 5.500 0 0 1 0-8M16 8a5.500 5.500 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14",
   shop: "M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6",
@@ -103,9 +107,11 @@ export function KeyPoint({ label = "結論", children }: { label?: string; child
 export function FigureTable({
   head,
   rows,
+  note,
 }: {
   head: [string, string];
   rows: { icon: IconName; label: string; value: string; tone?: Tone }[];
+  note?: string;
 }) {
   const cell = "border border-gray-200 px-3 py-3 align-middle leading-relaxed";
   return (
@@ -133,6 +139,7 @@ export function FigureTable({
           ))}
         </tbody>
       </table>
+      {note && <p className="mt-3 text-xs md:text-sm text-gray-500 leading-relaxed">{note}</p>}
     </div>
   );
 }
@@ -232,5 +239,51 @@ export function Steps({ items }: { items: { title: string; body?: string }[] }) 
         </li>
       ))}
     </ol>
+  );
+}
+
+// ─── 判定図（質問ごとに2択） ──────────────────────────────────────────────────
+
+export function DecisionSteps({
+  items,
+}: {
+  items: { question: string; answers: { condition: string; result: string; tone?: Tone }[] }[];
+}) {
+  return (
+    <ol className="space-y-3">
+      {items.map((it, i) => (
+        <li key={it.question} className="rounded-xl border border-gray-200 bg-white p-4">
+          <p className="mb-3 font-bold text-gray-900 leading-snug">
+            <span className="mr-2 inline-block rounded-full bg-violet-100 px-2.5 py-0.5 text-sm text-violet-900">ステップ{i + 1}</span>
+            {it.question}
+          </p>
+          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
+            {it.answers.map((a) => (
+              <li key={a.condition} className="rounded-lg bg-gray-50 p-3">
+                <p className="mb-1.5 font-bold text-gray-800">{a.condition}</p>
+                {a.tone ? (
+                  <StatusLabel tone={a.tone}>{a.result}</StatusLabel>
+                ) : (
+                  <p className="text-gray-700 leading-relaxed">{a.result}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// ─── FAQの回答 ────────────────────────────────────────────────────────────────
+
+export function Answer({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span aria-hidden="true" className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 text-gray-900 text-sm font-bold">
+        A
+      </span>
+      <p className="text-gray-700 leading-relaxed">{children}</p>
+    </div>
   );
 }
