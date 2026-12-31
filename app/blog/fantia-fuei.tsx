@@ -152,7 +152,11 @@ export default function Content() {
             <Link href="/blog/myfans-ai-content-fuei" className="text-violet-700 hover:underline">
               myfansでAI生成画像・動画を販売する場合、風営法の届出は必要？
             </Link>
-            をご覧ください。
+            をご覧ください。myfansで届出番号や書類の提出を求められた場合の対応は、
+            <Link href="/blog/myfans-fuei-notification-number" className="text-violet-700 hover:underline">
+              myfansの届出番号の確認方法と提出時の注意点
+            </Link>
+            で解説しています。
           </p>
         </section>
 

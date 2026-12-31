@@ -720,6 +720,15 @@ export default function Content() {
                   <Refs items={FAQ_REFS[i + 1]} />
                 </div>
               )}
+              {i + 1 === 9 && (
+                <p className="mt-3 text-gray-700 leading-relaxed">
+                  実際に番号や書類の提出を求められた場合は、
+                  <Link href="/blog/myfans-fuei-notification-number" className="text-violet-700 hover:underline">
+                    myfansの届出番号の確認方法と提出時の注意点
+                  </Link>
+                  をご覧ください。
+                </p>
+              )}
             </div>
           ))}
         </div>

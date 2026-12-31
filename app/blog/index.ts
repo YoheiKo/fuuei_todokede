@@ -141,6 +141,10 @@ import AiFaceSwapAvatarLiveStreamingFueiContent, {
   meta as aiFaceSwapAvatarLiveStreamingFuei,
 } from "./ai-face-swap-avatar-live-streaming-fuei";
 
+import MyfansFueiNotificationNumberContent, {
+  meta as myfansFueiNotificationNumber,
+} from "./myfans-fuei-notification-number";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -258,6 +262,10 @@ export const posts: Record<string, PostModule> = {
   "ai-face-swap-avatar-live-streaming-fuei": {
     meta: aiFaceSwapAvatarLiveStreamingFuei,
     Content: AiFaceSwapAvatarLiveStreamingFueiContent,
+  },
+  "myfans-fuei-notification-number": {
+    meta: myfansFueiNotificationNumber,
+    Content: MyfansFueiNotificationNumberContent,
   },
 };
 

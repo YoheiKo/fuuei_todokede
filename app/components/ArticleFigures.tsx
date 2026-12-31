@@ -110,7 +110,7 @@ export function FigureTable({
   note,
 }: {
   head: [string, string];
-  rows: { icon: IconName; label: string; value: string; tone?: Tone }[];
+  rows: { icon: IconName; label: string; href?: string; value: string; tone?: Tone }[];
   note?: string;
 }) {
   const cell = "border border-gray-200 px-3 py-3 align-middle leading-relaxed";
@@ -129,7 +129,13 @@ export function FigureTable({
               <th scope="row" className={`${cell} text-left font-medium text-gray-800`}>
                 <span className="flex items-center gap-2 md:gap-3">
                   <span className="text-violet-600"><Icon name={r.icon} /></span>
-                  <span>{r.label}</span>
+                  {r.href ? (
+                    <a href={r.href} target="_blank" rel="noopener noreferrer" className="text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900">
+                      {r.label}
+                    </a>
+                  ) : (
+                    <span>{r.label}</span>
+                  )}
                 </span>
               </th>
               <td className={cell}>
