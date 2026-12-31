@@ -75,7 +75,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li>風営法届出の代行を行政書士に依頼できる理由</li>
           <li>行政書士に依頼した場合のサポート内容</li>
           <li>自分で進める場合との違い</li>

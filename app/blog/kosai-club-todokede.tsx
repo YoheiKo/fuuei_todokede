@@ -99,7 +99,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">まず結論　東京都で交際クラブを開くなら、届出が必要になることが多い</a></li>
           <li><a href="#sec2" className="hover:underline">店舗なし・事務所だけで開業できる？</a></li>
           <li><a href="#sec3" className="hover:underline">マッチングアプリ型・LINEで連絡させる場合はどうなる？</a></li>

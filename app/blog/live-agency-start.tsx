@@ -75,7 +75,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">まず確認すべきことは「どんなライブ配信事務所をやるのか」</a></li>
           <li><a href="#sec2" className="hover:underline">ライブ配信事務所の開業で風営法が問題になるのはどんなときか</a></li>
           <li><a href="#sec3" className="hover:underline">開業前に整理すべき3つのポイント</a></li>

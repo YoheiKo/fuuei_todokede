@@ -78,7 +78,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-10 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">プラットフォームを使っていても届出が必要になることがある</a></li>
           <li><a href="#sec2" className="hover:underline">風営法で問題になる「映像送信型性風俗特殊営業」とは何か</a></li>
           <li><a href="#sec3" className="hover:underline">届出が必要になりやすいケース</a></li>

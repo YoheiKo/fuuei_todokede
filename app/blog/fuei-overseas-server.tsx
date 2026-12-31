@@ -75,7 +75,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">基本整理　海外サーバーでも届出が必要になる場合がある</a></li>
           <li><a href="#sec2" className="hover:underline">そもそも映像送信型性風俗特殊営業とは何か</a></li>
           <li><a href="#sec3" className="hover:underline">風営法の適用範囲を考えるときに重要なポイント</a></li>
@@ -206,6 +206,13 @@ export default function Content() {
             </p>
             <p className="text-gray-700 leading-relaxed">
               OnlyFansなど海外のサービスを含むプラットフォームでの動画販売については、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>も参考にしてください。
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              海外のライブ配信サービスでAIによる顔の加工やアバターを利用する場合は、サービスごとの規約の確認も必要です。詳しくは
+              <Link href="/blog/ai-face-swap-avatar-live-streaming-fuei" className="text-violet-700 hover:underline">
+                AI顔交換・アバターによるライブ配信に風営法の届出は必要？
+              </Link>
+              をご覧ください。
             </p>
           </div>
         </section>

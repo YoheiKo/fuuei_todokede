@@ -75,7 +75,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">まず押さえたい考え方</a></li>
           <li><a href="#sec2" className="hover:underline">基本となる必要書類一覧</a></li>
           <li><a href="#sec3" className="hover:underline">個人で届出する場合に必要な書類</a></li>

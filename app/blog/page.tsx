@@ -323,6 +323,15 @@ const ALL_POSTS: CardPost[] = [
     date: "2026-12-30",
     isLive: true,
   },
+  {
+    slug: "ai-face-swap-avatar-live-streaming-fuei",
+    title: "AI顔交換・アバターによるライブ配信に風営法の届出は必要？行政書士が解説",
+    description: "AI顔交換・アバターによる成人向けライブ配信に風営法の届出は必要？実写加工・完全AI生成・VTuberの違い、AI配信システム提供会社や配信事務所の届出義務、海外サービスの規約を行政書士が解説します。",
+    cat: "プラットフォーム・個人",
+    img: "/ai_face_swap.png",
+    date: "2026-12-31",
+    isLive: true,
+  },
 ];
 
 // ─── カテゴリ順 ────────────────────────────────────────────────────────────────

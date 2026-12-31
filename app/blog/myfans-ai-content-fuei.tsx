@@ -231,7 +231,7 @@ export default function Content() {
       {/* 目次 */}
       <nav aria-label="目次" className="bg-gray-50 border border-gray-200 rounded-xl mb-10 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">myfansでAI生成コンテンツを販売する場合、届出は必要？</a></li>
           <li><a href="#sec2" className="hover:underline">myfansのAIコンテンツガイドラインとは</a></li>
           <li><a href="#sec3" className="hover:underline">myfansの利用規約では風営法の届出がどのように規定されている？</a></li>
@@ -330,6 +330,13 @@ export default function Content() {
         />
         <p className={P}>
           通常の画像補正と大幅なAI加工を区別しています。ただし、同ガイドラインの対象外でも通常の利用規約や法令は適用されます。
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          AI生成コンテンツの投稿と、リアルタイムの映像加工を伴うライブ配信では、規約や風営法上の検討事項が異なる場合があります。
+          <Link href="/blog/ai-face-swap-avatar-live-streaming-fuei" className="text-violet-700 hover:underline">
+            AI顔交換・アバターによるライブ配信と風営法の届出
+          </Link>
+          もご参照ください。
         </p>
 
         <h3 className={H3}>2-3. 禁止されているAI生成コンテンツ</h3>

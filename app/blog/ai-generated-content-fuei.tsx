@@ -106,7 +106,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">AI生成のアダルト画像・動画に風営法の届出は必要？</a></li>
           <li><a href="#sec2" className="hover:underline">風営法はAI生成の画像・動画をどのように規制するのか</a></li>
           <li><a href="#sec3" className="hover:underline">ケース別に見るAI生成画像・動画の届出要否</a></li>
@@ -300,6 +300,13 @@ export default function Content() {
         </p>
         <p className="text-gray-700 leading-relaxed mb-4">
           なお、AI顔変換システムの提供会社と、そのシステムを利用して配信事業を営む事業者は区別する必要があります。単なるシステム提供は、通常、それだけで映像送信型性風俗特殊営業を営むとはいえません。ただし、コンテンツの販売・配信事業にも関与する場合には、実質的な営業主体が誰であるかを検討する必要があります。
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          リアルタイムでの顔交換やアバターを用いた配信、AI配信システム提供会社の届出については、
+          <Link href="/blog/ai-face-swap-avatar-live-streaming-fuei" className="text-violet-700 hover:underline">
+            AI顔交換・アバターによるライブ配信に風営法の届出は必要？
+          </Link>
+          で解説しています。
         </p>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-3">3-4. AIイラスト・アニメ・3DCGを販売する場合</h3>

@@ -76,7 +76,7 @@ export default function Content() {
       {/* 目次 */}
       <div className="bg-gray-50 border border-gray-200 rounded-xl mb-8 p-4 md:p-6">
         <h2 className="font-bold text-lg mb-3">目次</h2>
-        <ol className="space-y-1.5 text-base text-violet-800 list-decimal pl-5">
+        <ol className="space-y-1.5 text-base text-gray-900 list-decimal pl-5">
           <li><a href="#sec1" className="hover:underline">アダルト動画配信で問題になる営業類型とは</a></li>
           <li><a href="#sec2" className="hover:underline">届出が必要になりやすいケース</a></li>
           <li><a href="#sec3" className="hover:underline">一律に届出が必要とは言い切れないケース</a></li>
