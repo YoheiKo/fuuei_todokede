@@ -5,6 +5,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
+import Link from "next/link";
 
 export const meta: PostMeta = {
   slug: "live-agency-start",
@@ -116,6 +117,13 @@ export default function Content() {
         </h3>
         <p className="text-gray-700 leading-relaxed mb-6">
           次に重要なのは、事務所の役割です。配信者個人が完全に独立して活動し、事務所は機材提供や簡単な事務サポートだけをしているのか、それとも事務所がページやアカウントを管理し、売上管理、広告出稿、顧客対応、出演者管理まで担っているのかで、法的な見え方は大きく違います。後者であれば、実態として事務所側が営業主体と評価されやすくなります。風営法の届出は営業主体単位で考える必要があるため、この整理を最初に曖昧にしないことが重要です。これは警視庁が届出書とともに事務所資料や法人資料を求めていることからも分かる実務上の整理です。
+        </p>
+        <p className="text-gray-700 leading-relaxed mb-6">
+          Stripchatを利用する場合は、
+          <Link href="/blog/stripchat-fuei-notification-individual-studio" className="text-violet-700 hover:underline">
+            個人配信と事務所所属で届出を行う人がどう変わるか
+          </Link>
+          もご確認ください。
         </p>
 
         <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mb-3">

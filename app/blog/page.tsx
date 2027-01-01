@@ -341,6 +341,15 @@ const ALL_POSTS: CardPost[] = [
     date: "2026-12-31",
     isLive: true,
   },
+  {
+    slug: "stripchat-fuei-notification-individual-studio",
+    title: "Stripchat（ストリップチャット）の風営法届出は個人でも必要？事務所所属の場合との違いを行政書士が解説",
+    description: "Stripchat（ストリップチャット）の風営法届出は個人でも必要？個人配信とチャットレディ事務所所属・スタジオ運営の違い、海外サイトの扱い、営業者の判断基準、必要書類・費用・独立時の手続きを行政書士が解説します。",
+    cat: "プラットフォーム・個人",
+    img: "/stripchat_fuei.png",
+    date: "2027-01-01",
+    isLive: true,
+  },
 ];
 
 // ─── カテゴリ順 ────────────────────────────────────────────────────────────────
