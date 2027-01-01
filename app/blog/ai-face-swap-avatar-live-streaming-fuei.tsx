@@ -728,7 +728,7 @@ export default function Content() {
         </p>
         <p className={P}>
           <Link href="/" className="text-violet-700 hover:underline">なないろ風営届出サポート</Link>
-          では、映像送信型性風俗特殊営業の届出要否に関するご相談、届出書類の作成等を承ります。AIを利用する事業についてもお気軽にご相談ください。
+          では、映像送信型性風俗特殊営業の届出要否に関するご相談、届出書類の作成等に、経験豊富な2名の行政書士が対応します。AIを利用する事業についてもお気軽にご相談ください。
         </p>
       </section>
 
