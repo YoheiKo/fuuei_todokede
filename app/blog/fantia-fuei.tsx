@@ -306,6 +306,13 @@ export default function Content() {
           <p>
             一番相談価値が高いのは、そもそも届出が必要かどうかで迷っているときです。法律上の定義はあっても、実際の投稿内容、販売方法、ページ構成に当てはめると判断が難しいことがあります。特に、一般向けコンテンツと成人向けコンテンツが混在しているケース、複数プラットフォームを併用しているケースでは、自己判断が危うくなりやすいです。
           </p>
+          <p className="mt-3">
+            CandFansも利用する場合の届出の考え方は、
+            <Link href="/blog/candfans-fuei-notification" className="text-violet-700 hover:underline">
+              CandFansで風営法の届出が必要になるケースと手続き
+            </Link>
+            で解説しています。
+          </p>
 
           <h3 className="text-[16px] md:text-[19px] font-bold text-gray-800 mt-6 mb-2">7-2. 個人と法人のどちらで進めるべきか迷っているとき</h3>
           <p>

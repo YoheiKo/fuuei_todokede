@@ -149,6 +149,10 @@ import StripchatFueiNotificationIndividualStudioContent, {
   meta as stripchatFueiNotificationIndividualStudio,
 } from "./stripchat-fuei-notification-individual-studio";
 
+import CandfansFueiNotificationContent, {
+  meta as candfansFueiNotification,
+} from "./candfans-fuei-notification";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -274,6 +278,10 @@ export const posts: Record<string, PostModule> = {
   "stripchat-fuei-notification-individual-studio": {
     meta: stripchatFueiNotificationIndividualStudio,
     Content: StripchatFueiNotificationIndividualStudioContent,
+  },
+  "candfans-fuei-notification": {
+    meta: candfansFueiNotification,
+    Content: CandfansFueiNotificationContent,
   },
 };
 

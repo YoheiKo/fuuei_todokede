@@ -181,6 +181,9 @@ export default function Content() {
             <p className="text-gray-700 leading-relaxed">
               外部プラットフォームでの販売ページが営業ページに当たるかどうかは、<Link href="/blog/fantia-fuei" className="text-violet-700 hover:underline">Fantia・MyFans・OnlyFansで動画販売するなら届出は必要？</Link>で詳しく解説しています。
             </p>
+            <p className="text-gray-700 leading-relaxed">
+              myfansやFantiaに加えてCandFansを利用する方は、<Link href="/blog/candfans-fuei-notification" className="text-violet-700 hover:underline">CandFansで個人クリエイターが確認すべき届出と手続き</Link>もご覧ください。
+            </p>
           </div>
           <Image
             src="/images/sample/hukusu_1.png"
