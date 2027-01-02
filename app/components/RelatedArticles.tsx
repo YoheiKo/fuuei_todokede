@@ -14,7 +14,7 @@ export default function RelatedArticles({ articles }: RelatedArticlesProps) {
   if (!articles || articles.length === 0) return null;
 
   return (
-    <div className="mt-10 border-t border-gray-200 pt-8">
+    <div className="mt-8">
       <p className="text-sm font-bold text-gray-700 mb-3">関連記事</p>
       <ul className="space-y-2">
         {articles.map((a) => (
