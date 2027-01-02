@@ -5,6 +5,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import RelatedArticles from "../components/RelatedArticles";
 import ConsultButtons from "../components/ConsultButtons";
 import Image from "next/image";
+import Link from "next/link";
 
 export const meta: PostMeta = {
   slug: "video-fuuei-penalty",
@@ -285,6 +286,9 @@ export default function Content() {
               </p>
             </div>
           </div>
+          <p className="mt-6 text-gray-700 leading-relaxed">
+            すでに配信や販売を始めている方は、<Link href="/blog/fuei-notification-after-start" className="text-violet-700 hover:underline">無届営業に気づいた直後の対応と再開までの5つのステップ</Link>もご確認ください。
+          </p>
           <Image
             src="/images/sample/iho_2.png"
             alt="映像送信型性風俗特殊営業の無届営業になりやすい典型ケースと見直しポイント（副業・外部プラットフォーム・成人向け比率の増加）"

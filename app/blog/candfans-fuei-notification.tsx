@@ -747,6 +747,11 @@ export default function Content() {
         <p className={P}>
           届出を後から行えば、過去の無届状態まで適法になるということではありません。実際の開始日を偽って記載したり、運営会社の番号を本人の番号として使ったりしてはいけません。既に警察から連絡を受けている場合など、刑事責任に関する判断が必要なときは弁護士への相談を検討してください。
         </p>
+        <p className={P}>
+          配信をいったん止めた後に整理する記録や相談先は、
+          <Link href="/blog/fuei-notification-after-start" className="text-violet-700 hover:underline">配信開始後に風営法の届出が必要だと気づいたときの対応</Link>
+          で解説しています。
+        </p>
         <Refs
           items={[
             { href: URL_LAW, label: "風営法第31条の7・罰則規定" },

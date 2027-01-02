@@ -153,6 +153,10 @@ import CandfansFueiNotificationContent, {
   meta as candfansFueiNotification,
 } from "./candfans-fuei-notification";
 
+import FueiNotificationAfterStartContent, {
+  meta as fueiNotificationAfterStart,
+} from "./fuei-notification-after-start";
+
 // ─── posts レコード（slug → PostModule） ─────────────────────────────────────
 export const posts: Record<string, PostModule> = {
   "video-fuuei-business": {
@@ -282,6 +286,10 @@ export const posts: Record<string, PostModule> = {
   "candfans-fuei-notification": {
     meta: candfansFueiNotification,
     Content: CandfansFueiNotificationContent,
+  },
+  "fuei-notification-after-start": {
+    meta: fueiNotificationAfterStart,
+    Content: FueiNotificationAfterStartContent,
   },
 };
 
